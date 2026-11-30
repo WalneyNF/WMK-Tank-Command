@@ -110,3 +110,6 @@ HUD Studio integrado à apresentação do jogo, listas e HP das equipes, relató
 
 ## 7.0 experimental — Digital Instrumentation
 [Hybrid HUD Studio](hybrid-studio.html): 42 presets, normal/sniper independentes, retículo e instrumentos retangulares, editor com arraste, undo/redo, importação/exportação JSON, telemetria virtual e perfis ambientais informativos. [Manual técnico](manuais/hybrid70.html). Clima 3D, Monaco integrado, biblioteca online e calibração métrica pendentes. Validação gráfica pendente.
+
+## YEAR 7000 — 8.0 experimental
+Nova expansão de ficção científica com quatro máquinas originais, exploração 3D, monólitos de memória, HUD ciano/âmbar, óptica e progresso local. [Abrir expansão](year7000.html) · [Manual](manuais/year7000.html). Heritage 7.0 preservado. Protótipo sem combate e sem validação visual em navegador.
