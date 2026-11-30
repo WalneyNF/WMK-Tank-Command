@@ -86,3 +86,6 @@ Munições virtuais com estoque por partida e seleção 1–3, nome e histórico
 
 ## 3.0.3 — Tank Heritage
 Dossiês históricos, testemunhos, linha do tempo, fontes, acervos externos, galeria com atribuição e diário fictício no catálogo. Consulte manuais/heritage.html. Fotos de acervos são vinculadas, não copiadas. Validação visual pendente.
+
+## Projeto técnico Workshop Studio
+[Arquitetura, layout e roadmap 3.1–4.0](manuais/workshop-studio.html). Proposta documentada; implementação pendente.
