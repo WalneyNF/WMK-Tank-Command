@@ -80,3 +80,6 @@ Execute INICIAR.bat. Novos módulos: [Configurações](settings.html), [Resultad
 
 ## 3.0.1 experimental
 Botão direito alterna seleção de alvo virtual; indicador dourado persistente até desmarcar ou destruir. Garagem com navegação lateral fixa, ferramentas recolhidas e carrossel inferior. Catálogo com abas e edição separada. Validação visual pendente.
+
+## 3.0.2 experimental
+Munições virtuais com estoque por partida e seleção 1–3, nome e histórico por veículo, oficina com histórico de serviços e melhorias procedurais no hangar. Consulte manuais/estudos/vida-do-veiculo.html. Não representa balística real. Validação gráfica pendente.
