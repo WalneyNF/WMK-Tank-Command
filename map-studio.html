@@ -744,7 +744,7 @@
             </label>
           </div>
 
-          <div id="spawnFields" hidden>
+          <label class="field" id="replaceField" hidden><span>Substituir modelo do objeto</span><select id="replaceModel"></select></label><div id="spawnFields" hidden>
             <label class="field">
               <span>Equipe</span>
               <select id="entityTeam">
@@ -1224,9 +1224,7 @@ function buildObjectPalette() {
     button.type = "button";
     button.className = "palette-btn";
     button.dataset.object = key;
-    button.innerHTML =
-      `<span class="object-symbol">${definition.symbol}</span>` +
-      `<span>${definition.label}</span>`;
+    const symbol=document.createElement("span");symbol.className="object-symbol";symbol.textContent=definition.symbol;const label=document.createElement("span");label.textContent=definition.label;button.append(symbol,label);
     button.addEventListener("click", () => setCurrentObject(key));
     container.appendChild(button);
   }
@@ -1383,7 +1381,7 @@ function renderInspector() {
   $("#entityRotation").value = Number(object.rotation.toFixed(1));
   $("#entityScale").value = Number(object.scale.toFixed(2));
 
-  $("#spawnFields").hidden = object.kind !== "spawn";
+  $("#replaceField").hidden=object.kind!=="prop";const select=$("#replaceModel");select.replaceChildren();for(const [id,d] of Object.entries(OBJECT_DEFS)){const opt=document.createElement("option");opt.value=id;opt.textContent=d.label;select.append(opt)}select.value=object.properties?.assetId||object.type;$("#spawnFields").hidden = object.kind !== "spawn";
   $("#objectiveFields").hidden = object.kind !== "objective";
 
   if (object.kind === "spawn") {
@@ -2634,6 +2632,7 @@ $("#btnPlay").addEventListener("click",()=>{try{localStorage.setItem("wmk.playma
 $("#btnExample").onclick=async()=>{const {example}=await import('./map-examples.mjs');installMap(example($("#exampleType").value))};
 $("#brushShape").onchange=scheduleRender;
 import('./object-library.mjs').then(({builtin,loadObjects})=>{for(const [id,label] of Object.entries(builtin))if(!OBJECT_DEFS[id])OBJECT_DEFS[id]={label,symbol:'▣',size:.65};for(const o of loadObjects(localStorage))OBJECT_DEFS[o.id]={label:o.name,symbol:'3D',size:.65,asset:true};buildObjectPalette()});
+$("#replaceModel").onchange=()=>{const id=$("#replaceModel").value;if(!Object.hasOwn(OBJECT_DEFS,id))return;commitSelectedObject(o=>{o.type=id;o.properties={...o.properties};delete o.properties.assetId;if(OBJECT_DEFS[id].asset)o.properties.assetId=id;});};
 /* Inicialização */
 buildTerrainPalette();
 buildObjectPalette();
