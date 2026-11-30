@@ -546,7 +546,7 @@
       }
     }
   </style>
-</head>
+<link rel="stylesheet" href="panels.css"><script defer src="panels.js"></script><style>.layout{grid-template-columns:230px minmax(280px,1fr) 245px}.panel-section{padding:9px}.panel{position:relative}.wmk-floating.panel{position:fixed!important}.top-actions select{max-width:190px}</style></head>
 
 <body>
 <div id="app">
@@ -558,7 +558,7 @@
 
     <div class="top-actions">
       <button id="btnNew" type="button" title="Criar um mapa vazio">Novo</button>
-      <button id="btnDemo" type="button" title="Carregar um mapa de demonstração">Mapa exemplo</button>
+      <select id="exampleType" style="width:auto"><option value="urban">Vila de Ferro (urbano)</option><option value="range">Academia WMK</option><option value="industrial">Distrito Industrial</option><option value="winter">Vale Nevado</option></select><button id="btnExample" type="button">Mapa de simulação</button><a href="objects.html" style="color:#ffb66c">Cadastro de objetos</a><button id="btnDemo" type="button" title="Carregar um mapa de demonstração">Mapa exemplo</button>
       <button id="btnLocalSave" type="button" title="Guardar este mapa neste navegador">Guardar local</button>
       <button id="btnLocalLoad" type="button" title="Abrir o mapa guardado neste navegador">Abrir local</button>
       <button id="btnImport" type="button">Importar JSON</button>
@@ -573,7 +573,7 @@
   </header>
 
   <div class="layout">
-    <aside class="panel left-panel">
+    <aside class="panel left-panel" data-wmk-panel id="mapTools">
       <section class="panel-section">
         <h2 class="section-title">Projeto</h2>
 
@@ -640,11 +640,11 @@
         <label class="field">
           <span>Raio em células</span>
           <div class="range-row">
-            <input id="brushSize" type="range" min="1" max="8" value="1">
+            <input id="brushSize" type="range" min="0" max="8" value="1"><select id="brushShape"><option value="square">Quadrado</option><option value="circle">Circular</option><option value="diamond">Losango</option></select>
             <span id="brushValue" class="range-value">1</span>
           </div>
         </label>
-        <div class="hint">No pincel, um raio 1 pinta a célula central e as células imediatamente vizinhas.</div>
+        <div class="hint">Raio 0 pinta uma célula. Quadrado é o padrão; selecione circular ou losango.</div>
       </section>
 
       <section class="panel-section">
@@ -704,7 +704,7 @@
       </div>
     </main>
 
-    <aside class="panel right-panel">
+    <aside class="panel right-panel" data-wmk-panel id="mapInspector">
       <section class="panel-section">
         <h2 class="section-title">Inspector</h2>
 
@@ -1045,7 +1045,7 @@ function makeEntity(kind, type, x, y, extra = {}) {
     name: extra.name || defaultName,
     team: extra.team || "blue",
     label: extra.label || "",
-    properties: safeProperties(extra.properties)
+    properties: safeProperties({...extra.properties,...(kind==="prop"&&OBJECT_DEFS[type]?.asset?{assetId:type}: {})})
   };
 }
 
@@ -1514,7 +1514,7 @@ function isValidCell(x, y) {
 }
 
 function getBrushRadius() {
-  return Number($("#brushSize").value) || 1;
+  return Number($("#brushSize").value);
 }
 
 function applyBrushCells(centerX, centerY) {
@@ -1530,7 +1530,7 @@ function applyBrushCells(centerX, centerY) {
       const dx = x - centerX;
       const dy = y - centerY;
 
-      if (dx * dx + dy * dy > cellCount) continue;
+      const shape=$("#brushShape").value; if(shape==="circle" && dx*dx+dy*dy>(radius+.5)**2)continue; if(shape==="diamond" && Math.abs(dx)+Math.abs(dy)>radius)continue;
       if (!isValidCell(x, y)) continue;
 
       if (currentTool === "paint" || currentTool === "line") {
@@ -2631,6 +2631,9 @@ window.TankMapEditor = {
 };
 
 $("#btnPlay").addEventListener("click",()=>{try{localStorage.setItem("wmk.playmap.v1",JSON.stringify(mapData));location.href="index.html?map=studio&mode=training"}catch(e){showToast("Erro ao preparar mapa: "+e.message)}});
+$("#btnExample").onclick=async()=>{const {example}=await import('./map-examples.mjs');installMap(example($("#exampleType").value))};
+$("#brushShape").onchange=scheduleRender;
+import('./object-library.mjs').then(({builtin,loadObjects})=>{for(const [id,label] of Object.entries(builtin))if(!OBJECT_DEFS[id])OBJECT_DEFS[id]={label,symbol:'▣',size:.65};for(const o of loadObjects(localStorage))OBJECT_DEFS[o.id]={label:o.name,symbol:'3D',size:.65,asset:true};buildObjectPalette()});
 /* Inicialização */
 buildTerrainPalette();
 buildObjectPalette();

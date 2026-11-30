@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="WMK Tank Command" width="240"></p>
 
-# WMK Tank Command — 1.0.6 experimental
+# WMK Tank Command — 1.0.7 experimental
 
 Simulador de entretenimento e academia brasileira de jogos de tanques 3D. Código original, identidade própria e referências históricas e de outros jogos, sem copiar recursos proprietários.
 
@@ -58,3 +58,7 @@ Abra [map-studio.html](map-studio.html). Editor adaptado do código Frontline Ma
 ## Iniciar no Windows com um clique
 
 Extraia todo o ZIP e execute **INICIAR.bat**. O script procura Python 3, inicia um servidor restrito a localhost, escolhe uma porta livre entre 8000 e 8099 e abre o jogo no navegador padrão. Não requer Live Server. Mantenha a janela aberta enquanto joga; Ctrl+C encerra o servidor. É necessária internet para o Three.js via CDN.
+
+## World Studio 1.0.7
+
+Pincéis quadrado/circular/losango (raio zero = célula única), quatro mapas de exemplo, painéis arrastáveis e redimensionáveis com persistência e cadastro de objetos GLB/GLTF em [objects.html](objects.html). Vila de Ferro é um cenário original inspirado na ambientação urbana de Himmelsdorf, sem copiar sua planta. O editor permite escolher objetos cadastrados. Modelos externos exigem CORS; objetos são colisores aproximados e não há física de pontes. [Manual](manuais/world-studio.html).
