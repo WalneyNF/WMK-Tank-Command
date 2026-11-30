@@ -69,3 +69,7 @@ Pressione Shift uma vez para entrar e novamente para sair. O scroll ajusta o zoo
 ## 1.0.8 — Interfaces funcionais
 
 Hangar procedural 3D, carrossel de frota, painel de treinamento com métricas reais, ficha de catálogo com filtros e histórico, cotas ocultas por padrão, textura procedural e neblina reduzida. Os conceitos são direção artística; a geometria e os materiais ainda são simplificados. Não há tripulação simulada nem equivalência fotográfica.
+
+## Centro de comando — laboratório 1.0.9
+
+Abra [command-center.html](command-center.html) pelo menu Comando. Pesquisa, aquisição, estoque, quartel, museu e histórico possuem persistência local experimental e exportação JSON. A frota do laboratório usa o catálogo existente. A economia é separada do motor de batalha nesta etapa; não há bloqueio de treinamento por propriedade. [Estudo das referências](manuais/pesquisa-wot.html).
