@@ -1,0 +1,2 @@
+import assert from 'node:assert/strict';import {repair,quote,condition} from '../workshop.mjs';
+assert.equal(quote('motor',50),23);assert.deepEqual(repair({motor:50},'motor',50),{state:{motor:100},credits:27,cost:23});assert.throws(()=>repair({motor:50},'motor',0));assert.throws(()=>repair({motor:100},'motor',100));assert.equal(condition({hp:50,maxHp:100,modules:{motor:25}}).casco,50);console.log('Oficina: cinco verificações OK');

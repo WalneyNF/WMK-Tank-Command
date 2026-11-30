@@ -1,25 +1,24 @@
 # WMK Tank Command
 
-Projeto brasileiro de código aberto para aprender e ensinar desenvolvimento de jogos 3D de veículos blindados, inspirado em World of Tanks, com identidade própria.
+Projeto brasileiro aberto de desenvolvimento de jogos 3D de tanques. Identidade própria, referências em vários jogos e acervos históricos.
 
 **Autor:** Walney Moreira Klein — walneyk@hotmail.com
 
-## Objetivos
+## Academia
 
-- Estudar história, design visual e mobilidade de veículos históricos por meio de fontes públicas.
-- Desenvolver um simulador de entretenimento com cinco classes: leves, médios, pesados, caça-tanques e AAP.
-- Ensinar JavaScript, Three.js, modelagem procedural, interfaces, testes e arquitetura modular.
-- Separar dados históricos de parâmetros fictícios de gameplay.
-
-## Documentação
-
-- [Academia e manuais HTML](manuais/index.html)
+- [Manuais HTML](manuais/index.html)
+- [Oficina virtual](manuais/oficina.html)
+- [Biblioteca de pesquisa](manuais/pesquisa.html)
 - [Roadmap](roadmap.html)
 
-## Execução local
+## Estado da publicação
 
-Após importar o código da versão 1.0.3, abra a pasta com VS Code e Live Server ou execute `python -m http.server 8000` e acesse `http://localhost:8000`. Three.js é carregado pela internet no protótipo original.
+Este commit inicia a publicação dos módulos de configuração, colisão e oficina, testes e documentação. O protótipo jogável completo ainda precisa ser transferido.
+
+## Teste
+
+Execute `node --test tests/workshop.test.mjs`.
 
 ## Licença
 
-MIT para o código original. Recursos de terceiros mantêm suas respectivas licenças. Projeto independente, sem vínculo com Wargaming. Não é um simulador de treinamento militar real.
+MIT para código original. O projeto não é afiliado à Wargaming nem usa seus modelos proprietários. O simulador é voltado a entretenimento e educação em desenvolvimento de jogos.
