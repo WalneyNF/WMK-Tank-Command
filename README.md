@@ -107,3 +107,6 @@ Reconstrução do layout da ficha: barra de jogo, CRUD colorido, lista compacta,
 
 ## 6.0 experimental
 HUD Studio integrado à apresentação do jogo, listas e HP das equipes, relatório ampliado e Creator Studio com CRUD e backup. [Manual e status por versão](manuais/creator60.html). Preserva oficina e catálogo. Não conclui integralmente o roadmap 4.5–6.0; validação gráfica pendente.
+
+## 7.0 experimental — Digital Instrumentation
+[Hybrid HUD Studio](hybrid-studio.html): 42 presets, normal/sniper independentes, retículo e instrumentos retangulares, editor com arraste, undo/redo, importação/exportação JSON, telemetria virtual e perfis ambientais informativos. [Manual técnico](manuais/hybrid70.html). Clima 3D, Monaco integrado, biblioteca online e calibração métrica pendentes. Validação gráfica pendente.
