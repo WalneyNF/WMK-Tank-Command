@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="WMK Tank Command" width="240"></p>
 
-# WMK Tank Command — 3.0.0 experimental
+# WMK Tank Command — 4.4 experimental
 
 Simulador de entretenimento e academia brasileira de jogos de tanques 3D. Código original, identidade própria e referências históricas e de outros jogos, sem copiar recursos proprietários.
 
@@ -95,3 +95,6 @@ Dossiês históricos, testemunhos, linha do tempo, fontes, acervos externos, gal
 
 ### Videoteca do Tank Heritage
 Na aba História e vidas, cadastre vídeos do YouTube, canal, idioma, categoria, fonte, anotações e status de estudo. Tiger I inclui Tiger 131: A Twist in the Tale. A reprodução depende da permissão de incorporação do YouTube; o link externo permanece disponível.
+
+## 4.4 experimental
+[Centro Tank Soul](soul-center.html), Component Studio integrado ao inspector, passaportes, exposição digital, academia, cadastros IA, biblioteca comunitária, Code Studio JSON e melhorias no Workshop. [Manual e limitações](manuais/soul44.html). Não é uma conclusão integral do roadmap. Validação visual pendente.
