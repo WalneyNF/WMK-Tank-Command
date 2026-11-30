@@ -18,7 +18,7 @@ Acesse http://localhost:8000. É necessária conexão para Three.js via CDN e su
 
 ## Controles e recursos
 
-WASD movimenta; mouse controla mira; clique ou Espaço dispara; Shift sniper; scroll zoom; R mira automática; C câmera; G garagem; K libera o mouse; P pausa; F1 ajuda.
+WASD movimenta; mouse controla mira; clique ou Espaço dispara; Shift alterna sniper; scroll zoom; R mira automática; C câmera; G garagem; K libera o mouse; P pausa; F1 ajuda.
 
 - Treinamento com cinco alvos imóveis que não disparam.
 - Batalha 7 × 7, dominação, sobrevivência e campanha experimental.
@@ -62,3 +62,6 @@ Extraia todo o ZIP e execute **INICIAR.bat**. O script procura Python 3, inicia 
 ## World Studio 1.0.7
 
 Pincéis quadrado/circular/losango (raio zero = célula única), quatro mapas de exemplo, painéis arrastáveis e redimensionáveis com persistência e cadastro de objetos GLB/GLTF em [objects.html](objects.html). Vila de Ferro é um cenário original inspirado na ambientação urbana de Himmelsdorf, sem copiar sua planta. O editor permite escolher objetos cadastrados. Modelos externos exigem CORS; objetos são colisores aproximados e não há física de pontes. [Manual](manuais/world-studio.html).
+
+### Modo sniper
+Pressione Shift uma vez para entrar e novamente para sair. O scroll ajusta o zoom (2×, 4×, 8×, 16×) enquanto o modo estiver ativo. WASD e mouse permanecem disponíveis. Soltar Shift não encerra o modo.
