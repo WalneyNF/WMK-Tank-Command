@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="WMK Tank Command" width="240"></p>
 
-# WMK Tank Command — 1.0.5 experimental
+# WMK Tank Command — 1.0.6 experimental
 
 Simulador de entretenimento e academia brasileira de jogos de tanques 3D. Código original, identidade própria e referências históricas e de outros jogos, sem copiar recursos proprietários.
 
@@ -50,3 +50,7 @@ MIT para código original. Three.js mantém licença própria. Projeto independe
 ## Central de veículos
 
 Abra [catalog.html](catalog.html) para cadastrar, pesquisar, editar, duplicar e excluir registros locais, adicionar imagens, documentar a história e exportar/importar JSON. O botão Treinar abre o jogo com o veículo selecionado. Dados armazenados em localStorage, sujeitos à cota do navegador; exporte backups. Modelos ainda usam a geometria procedural base. Consulte [manual do catálogo](manuais/catalogo.html).
+
+## Map Studio
+
+Abra [map-studio.html](map-studio.html). Editor adaptado do código Frontline Map Studio fornecido pelo autor via GPT Luna. Pinte terrenos, eleve células, coloque objetos e use Testar mapa 3D. O adaptador normaliza a extensão horizontal para até 360 unidades, converte níveis em 2 unidades verticais, desenha materiais por cor e cria representações 3D simplificadas. O treinamento usa spawns azuis/vermelhos e bloqueia água. Consulte [manual](manuais/map-studio.html). Objetivos são marcadores visuais; não há ponte automática nem regras de captura personalizadas ainda.

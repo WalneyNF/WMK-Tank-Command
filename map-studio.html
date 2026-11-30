@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WMK Map Studio</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --wmk-orange:#e18b37;
+      --bg: #11161d;
+      --panel: #1a222c;
+      --panel-2: #202a36;
+      --line: #303d4b;
+      --text: #e4ebf2;
+      --muted: #96a6b5;
+      --accent: #e18b37;
+      --accent-hover: #e4bd68;
+      --blue: #62b8f5;
+      --danger: #e16c62;
+      --input: #121922;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 13px;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      color: var(--text);
+      background: #263342;
+      border: 1px solid #39495a;
+      border-radius: 6px;
+      padding: 7px 10px;
+      cursor: pointer;
+      transition: background .12s, border-color .12s, opacity .12s;
+    }
+
+    button:hover:not(:disabled) {
+      background: #334456;
+      border-color: #53677c;
+    }
+
+    button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      color: var(--text);
+      background: var(--input);
+      border: 1px solid #364453;
+      border-radius: 5px;
+      padding: 7px 8px;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px #d3a84e22;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 62px;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    #app {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      min-height: 56px;
+      padding: 7px 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #171e27;
+      border-bottom: 1px solid var(--line);
+      z-index: 2;
+    }
+
+    .brand {
+      min-width: 190px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 750;
+      letter-spacing: .2px;
+    }
+
+    .brand-mark {
+      width: 31px;
+      height: 31px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      color: #171e27;
+      background: var(--accent);
+      font-size: 19px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .top-actions .primary,
+    .primary {
+      color: #1b1b17;
+      font-weight: 750;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .top-actions .primary:hover,
+    .primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .top-spacer {
+      flex: 1;
+    }
+
+    .version-badge {
+      color: var(--muted);
+      font-size: 11px;
+      white-space: nowrap;
+    }
+
+    .layout {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 270px minmax(300px, 1fr) 285px;
+    }
+
+    .panel {
+      min-height: 0;
+      overflow: auto;
+      background: var(--panel);
+      scrollbar-color: #455365 #1a222c;
+      scrollbar-width: thin;
+    }
+
+    .left-panel {
+      border-right: 1px solid var(--line);
+    }
+
+    .right-panel {
+      border-left: 1px solid var(--line);
+    }
+
+    .panel-section {
+      padding: 13px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      color: #dce5ed;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .field {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .field > span {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .full-width {
+      width: 100%;
+    }
+
+    .hint {
+      margin-top: 8px;
+      padding: 8px;
+      border: 1px solid #344455;
+      border-radius: 5px;
+      background: #151d26;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 11px;
+    }
+
+    .tool-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .tool-btn {
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: left;
+      padding: 6px 8px;
+      background: #202a36;
+    }
+
+    .tool-btn.is-active {
+      border-color: var(--accent);
+      background: #473b25;
+      box-shadow: inset 0 0 0 1px #d3a84e44;
+    }
+
+    .tool-icon {
+      width: 21px;
+      text-align: center;
+      color: var(--accent);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      accent-color: var(--accent);
+      border: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    .range-value {
+      min-width: 22px;
+      text-align: right;
+      color: var(--text);
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .palette-btn {
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      text-align: left;
+      padding: 5px 7px;
+      background: #202a36;
+      font-size: 11px;
+    }
+
+    .palette-btn.is-active {
+      border-color: var(--accent);
+      background: #403923;
+    }
+
+    .swatch {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+      border: 1px solid #ffffff44;
+      border-radius: 4px;
+    }
+
+    .object-symbol {
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      display: grid;
+      place-items: center;
+      border-radius: 4px;
+      background: #364353;
+      color: #f3d078;
+      font-weight: 800;
+    }
+
+    .workspace {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: #111820;
+    }
+
+    .canvas-toolbar {
+      min-height: 43px;
+      padding: 5px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #1a222c;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .toolbar-left,
+    .toolbar-right {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #toolName {
+      color: var(--accent);
+      font-weight: 750;
+      white-space: nowrap;
+    }
+
+    .coordinates {
+      overflow: hidden;
+      color: var(--muted);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .check-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--muted);
+      white-space: nowrap;
+      font-size: 11px;
+    }
+
+    .check-control input {
+      width: auto;
+      accent-color: var(--accent);
+    }
+
+    .zoom-value {
+      min-width: 44px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .zoom-button {
+      width: 29px;
+      height: 27px;
+      padding: 0;
+      font-size: 16px;
+    }
+
+    .canvas-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 45%, #19232e 0, #111820 70%);
+    }
+
+    #mapCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      outline: none;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .bottom-bar {
+      min-height: 26px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      background: #1a222c;
+      border-top: 1px solid var(--line);
+      font-size: 10px;
+    }
+
+    .inspector-empty {
+      padding: 12px;
+      color: var(--muted);
+      border: 1px dashed #445363;
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+
+    .selected-kind {
+      margin-bottom: 10px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 750;
+    }
+
+    .inspector-buttons {
+      display: flex;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .inspector-buttons button {
+      flex: 1;
+    }
+
+    .danger {
+      border-color: #8e4743;
+      color: #ffc2bc;
+    }
+
+    .danger:hover:not(:disabled) {
+      background: #633733;
+      border-color: var(--danger);
+    }
+
+    .summary {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 11px;
+    }
+
+    .error-text {
+      margin-top: 5px;
+      color: #ff9d94;
+      font-size: 11px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 34px;
+      z-index: 30;
+      transform: translate(-50%, 12px);
+      padding: 9px 13px;
+      border: 1px solid #596a7a;
+      border-radius: 7px;
+      background: #202c38;
+      color: white;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .18s, transform .18s;
+      box-shadow: 0 8px 28px #0008;
+    }
+
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    @media (max-width: 1050px) {
+      .layout {
+        grid-template-columns: 235px minmax(280px, 1fr) 250px;
+      }
+
+      .brand {
+        min-width: 165px;
+      }
+    }
+
+    @media (max-width: 850px) {
+      .layout {
+        grid-template-columns: 220px minmax(260px, 1fr);
+      }
+
+      .right-panel {
+        display: none;
+      }
+
+      .brand {
+        min-width: 0;
+      }
+
+      .version-badge {
+        display: none;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .top-actions {
+        max-height: 70px;
+        overflow: auto;
+      }
+
+      .layout {
+        grid-template-columns: 190px minmax(220px, 1fr);
+      }
+
+      .canvas-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .toolbar-right {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">▦</div>
+      <img src="assets/logo.webp" alt="WMK" style="width:64px"><span>WMK Map Studio</span>
+    </div>
+
+    <div class="top-actions">
+      <button id="btnNew" type="button" title="Criar um mapa vazio">Novo</button>
+      <button id="btnDemo" type="button" title="Carregar um mapa de demonstração">Mapa exemplo</button>
+      <button id="btnLocalSave" type="button" title="Guardar este mapa neste navegador">Guardar local</button>
+      <button id="btnLocalLoad" type="button" title="Abrir o mapa guardado neste navegador">Abrir local</button>
+      <button id="btnImport" type="button">Importar JSON</button>
+      <button id="btnExport" type="button" class="primary">Exportar JSON</button>
+      <button id="btnPlay" type="button" class="primary">Testar mapa 3D</button><button id="btnUndo" type="button" title="Ctrl+Z">↶</button>
+      <button id="btnRedo" type="button" title="Ctrl+Y">↷</button>
+      <input id="fileInput" type="file" accept=".json,application/json" hidden>
+    </div>
+
+    <div class="top-spacer"></div>
+    <span class="version-badge">Editor JSON · versão 1</span>
+  </header>
+
+  <div class="layout">
+    <aside class="panel left-panel">
+      <section class="panel-section">
+        <h2 class="section-title">Projeto</h2>
+
+        <label class="field">
+          <span>Nome do mapa</span>
+          <input id="mapName" type="text" maxlength="100" value="Novo mapa">
+        </label>
+
+        <div class="two-columns">
+          <label class="field">
+            <span>Largura (células)</span>
+            <input id="mapCols" type="number" min="4" max="200" value="40">
+          </label>
+          <label class="field">
+            <span>Altura (células)</span>
+            <input id="mapRows" type="number" min="4" max="200" value="30">
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Tamanho de cada célula (metros)</span>
+          <input id="cellSize" type="number" min="5" max="1000" step="1" value="64">
+        </label>
+
+        <label class="field">
+          <span>Ambiente</span>
+          <select id="environment">
+            <option value="temperate">Temperado</option>
+            <option value="desert">Desértico</option>
+            <option value="winter">Inverno</option>
+            <option value="urban">Urbano</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Descrição</span>
+          <textarea id="mapDescription" maxlength="1000" placeholder="Descrição do mapa..."></textarea>
+        </label>
+
+        <button id="btnApplySettings" class="primary full-width" type="button">Aplicar configurações</button>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Ferramentas</h2>
+
+        <div class="tool-grid">
+          <button class="tool-btn" type="button" data-tool="select"><span class="tool-icon">↖</span>Selecionar</button>
+          <button class="tool-btn" type="button" data-tool="paint"><span class="tool-icon">▧</span>Pintar terreno</button>
+          <button class="tool-btn" type="button" data-tool="line"><span class="tool-icon">╱</span>Linha / estrada</button>
+          <button class="tool-btn" type="button" data-tool="raise"><span class="tool-icon">▲</span>Elevar</button>
+          <button class="tool-btn" type="button" data-tool="lower"><span class="tool-icon">▼</span>Abaixar</button>
+          <button class="tool-btn" type="button" data-tool="smooth"><span class="tool-icon">≈</span>Suavizar</button>
+          <button class="tool-btn" type="button" data-tool="place"><span class="tool-icon">＋</span>Colocar objeto</button>
+          <button class="tool-btn" type="button" data-tool="spawn"><span class="tool-icon">S</span>Spawn</button>
+          <button class="tool-btn" type="button" data-tool="objective"><span class="tool-icon">◇</span>Objetivo</button>
+          <button class="tool-btn" type="button" data-tool="erase"><span class="tool-icon">⌫</span>Apagar</button>
+        </div>
+
+        <div id="toolDescription" class="hint"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Pincel</h2>
+        <label class="field">
+          <span>Raio em células</span>
+          <div class="range-row">
+            <input id="brushSize" type="range" min="1" max="8" value="1">
+            <span id="brushValue" class="range-value">1</span>
+          </div>
+        </label>
+        <div class="hint">No pincel, um raio 1 pinta a célula central e as células imediatamente vizinhas.</div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Terreno</h2>
+        <div id="terrainPalette" class="palette"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Objetos de cenário</h2>
+        <div id="objectPalette" class="palette"></div>
+        <div class="hint">Escolha um objeto para ativar a ferramenta de colocação. Os símbolos são apenas uma representação no editor.</div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Spawns e objetivos</h2>
+
+        <label class="field">
+          <span>Equipe para novos spawns</span>
+          <select id="spawnTeam">
+            <option value="blue">Azul</option>
+            <option value="red">Vermelha</option>
+            <option value="neutral">Neutra</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Rótulo do próximo objetivo</span>
+          <input id="objectiveLabel" type="text" maxlength="12" value="A">
+        </label>
+      </section>
+    </aside>
+
+    <main class="workspace">
+      <div class="canvas-toolbar">
+        <div class="toolbar-left">
+          <span id="toolName">Pintar terreno</span>
+          <span id="coordinateStatus" class="coordinates">Passe o cursor pelo mapa para ver coordenadas</span>
+        </div>
+
+        <div class="toolbar-right">
+          <label class="check-control"><input id="showGrid" type="checkbox" checked> Grelha</label>
+          <label class="check-control"><input id="showElevation" type="checkbox" checked> Cotas</label>
+          <button id="btnZoomOut" class="zoom-button" type="button" title="Diminuir zoom">−</button>
+          <span id="zoomValue" class="zoom-value">100%</span>
+          <button id="btnZoomIn" class="zoom-button" type="button" title="Aumentar zoom">+</button>
+          <button id="btnFit" type="button">Enquadrar mapa</button>
+        </div>
+      </div>
+
+      <div class="canvas-stage">
+        <canvas id="mapCanvas" tabindex="0" aria-label="Área de edição do mapa"></canvas>
+      </div>
+
+      <div class="bottom-bar">
+        <span id="statusMessage">Pronto.</span>
+        <span id="mapSummary"></span>
+      </div>
+    </main>
+
+    <aside class="panel right-panel">
+      <section class="panel-section">
+        <h2 class="section-title">Inspector</h2>
+
+        <div id="emptyInspector" class="inspector-empty">
+          Selecione um objeto, spawn ou objetivo no mapa para editar a posição, rotação, escala e propriedades.
+          <br><br>
+          Atalho: <b>R</b> roda o objeto selecionado; <b>Delete</b> apaga.
+        </div>
+
+        <div id="objectInspector" hidden>
+          <div id="selectedKind" class="selected-kind"></div>
+
+          <label class="field">
+            <span>Nome</span>
+            <input id="entityName" type="text" maxlength="100">
+          </label>
+
+          <div class="two-columns">
+            <label class="field">
+              <span>X (metros)</span>
+              <input id="entityX" type="number" step="0.1">
+            </label>
+            <label class="field">
+              <span>Y (metros)</span>
+              <input id="entityY" type="number" step="0.1">
+            </label>
+          </div>
+
+          <div class="two-columns">
+            <label class="field">
+              <span>Rotação (graus)</span>
+              <input id="entityRotation" type="number" step="1">
+            </label>
+            <label class="field">
+              <span>Escala</span>
+              <input id="entityScale" type="number" min="0.1" max="5" step="0.1">
+            </label>
+          </div>
+
+          <div id="spawnFields" hidden>
+            <label class="field">
+              <span>Equipe</span>
+              <select id="entityTeam">
+                <option value="blue">Azul</option>
+                <option value="red">Vermelha</option>
+                <option value="neutral">Neutra</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="objectiveFields" hidden>
+            <label class="field">
+              <span>Rótulo do objetivo</span>
+              <input id="entityLabel" type="text" maxlength="12">
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Propriedades customizadas (JSON)</span>
+            <textarea id="entityProperties" spellcheck="false"></textarea>
+          </label>
+          <div id="propsError" class="error-text"></div>
+
+          <div class="inspector-buttons">
+            <button id="btnDuplicate" type="button">Duplicar</button>
+            <button id="btnDelete" class="danger" type="button">Apagar</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Resumo do mapa</h2>
+        <div id="mapSummarySide" class="summary"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Atalhos</h2>
+        <div class="summary">
+          <b>Botão do meio / botão direito:</b> mover a vista<br>
+          <b>Roda do mouse:</b> zoom<br>
+          <b>Espaço + arrastar:</b> mover a vista<br>
+          <b>Ctrl+Z / Ctrl+Y:</b> desfazer / refazer<br>
+          <b>Ctrl+S:</b> guardar localmente<br>
+          <b>R:</b> rodar seleção<br>
+          <b>Delete:</b> apagar seleção
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+"use strict";
+
+/* Tipos de terreno guardados no JSON. */
+const TERRAIN_DEFS = {
+  grass: { label: "Relva", color: "#617a4d" },
+  sand:  { label: "Areia", color: "#b69b63" },
+  rock:  { label: "Rocha", color: "#777b7c" },
+  mud:   { label: "Lama", color: "#665649" },
+  snow:  { label: "Neve", color: "#d9e2e5" },
+  water: { label: "Água", color: "#376d8c" },
+  road:  { label: "Estrada", color: "#5c5a54" }
+};
+
+/* Tipos demonstrativos de objetos. O jogo pode substituir cada tipo por um prefab. */
+const OBJECT_DEFS = {
+  tree:     { label: "Árvore", symbol: "T", size: 0.62 },
+  rock:     { label: "Rocha", symbol: "◆", size: 0.48 },
+  building: { label: "Edifício", symbol: "⌂", size: 0.78 },
+  bunker:   { label: "Bunker", symbol: "▰", size: 0.67 },
+  wall:     { label: "Muro", symbol: "━", size: 0.76 },
+  wreck:    { label: "Destroço", symbol: "✕", size: 0.60 },
+  bush:     { label: "Arbusto", symbol: "♣", size: 0.43 },
+  tower:    { label: "Torre", symbol: "●", size: 0.47 },
+  crate:    { label: "Caixa", symbol: "▣", size: 0.36 }
+};
+
+const TOOL_INFO = {
+  select:    { label: "Selecionar", description: "Clique num objeto para selecioná-lo e arraste para movê-lo. Edite os valores exatos no Inspector." },
+  paint:     { label: "Pintar terreno", description: "Pinta o tipo de terreno selecionado usando o raio do pincel." },
+  line:      { label: "Linha / estrada", description: "Arraste para desenhar uma linha reta com o terreno selecionado. Útil para estradas e rios." },
+  raise:     { label: "Elevar", description: "Aumenta em um nível as células atingidas. Cada célula é alterada uma vez por gesto." },
+  lower:     { label: "Abaixar", description: "Diminui em um nível as células atingidas. Cada célula é alterada uma vez por gesto." },
+  smooth:    { label: "Suavizar", description: "Aproxima a altura das células do valor médio dos vizinhos." },
+  place:     { label: "Colocar objeto", description: "Clique no mapa para colocar o objeto de cenário escolhido." },
+  spawn:     { label: "Spawn", description: "Clique no mapa para colocar um ponto de nascimento da equipe escolhida." },
+  objective: { label: "Objetivo", description: "Clique no mapa para colocar um marcador de objetivo com o rótulo definido." },
+  erase:     { label: "Apagar", description: "Apaga objetos sob o cursor; caso contrário, restaura o terreno para relva e a altura para zero." }
+};
+
+const $ = selector => document.querySelector(selector);
+const canvas = $("#mapCanvas");
+const ctx = canvas.getContext("2d");
+
+const LOCAL_STORAGE_KEY = "frontline-map-studio-v1";
+const ENVIRONMENTS = ["temperate", "desert", "winter", "urban"];
+
+let mapData = createDefaultMap();
+let currentTool = "paint";
+let currentTerrain = "grass";
+let currentObjectType = "tree";
+let selectedId = null;
+let pointerWorld = null;
+let lineStartWorld = null;
+let drag = null;
+let spaceDown = false;
+let strokeVisited = new Set();
+let undoStack = [];
+let redoStack = [];
+let view = { x: 0, y: 0, scale: 0.2 };
+let toastTimeout = null;
+
+function createDefaultMap(cols = 40, rows = 30, cellSize = 64) {
+  return {
+    format: "tank-map",
+    version: 1,
+    meta: {
+      name: "Novo mapa",
+      cols,
+      rows,
+      cellSize,
+      units: "meters",
+      environment: "temperate",
+      description: "",
+      createdWith: "WMK Map Studio"
+    },
+    terrain: Array.from({ length: rows }, () => Array(cols).fill("grass")),
+    heightMap: Array.from({ length: rows }, () => Array(cols).fill(0)),
+    objects: []
+  };
+}
+
+function createId() {
+  if (window.crypto && typeof window.crypto.randomUUID === "function") {
+    return window.crypto.randomUUID();
+  }
+  return "id-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
+}
+
+function cloneData(value) {
+  return JSON.parse(JSON.stringify(value));
+}
+
+function clamp(value, min, max) {
+  return Math.min(max, Math.max(min, value));
+}
+
+function clampInt(value, fallback, min, max) {
+  const n = Number(value);
+  return Number.isFinite(n) ? clamp(Math.round(n), min, max) : fallback;
+}
+
+function clampNumber(value, fallback, min, max) {
+  const n = Number(value);
+  return Number.isFinite(n) ? clamp(n, min, max) : fallback;
+}
+
+function readString(value, fallback = "", maxLength = 100) {
+  return typeof value === "string" ? value.slice(0, maxLength) : fallback;
+}
+
+function safeProperties(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+
+  const result = {};
+  for (const [key, item] of Object.entries(value)) {
+    if (key === "__proto__" || key === "prototype" || key === "constructor") continue;
+    try {
+      JSON.stringify(item);
+      result[key] = item;
+    } catch (_) {
+      // Ignora valores não serializáveis.
+    }
+  }
+  return result;
+}
+
+function normalizeMap(raw) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new Error("O JSON precisa conter um objeto de mapa.");
+  }
+
+  if (raw.format && raw.format !== "tank-map") {
+    throw new Error("Formato não reconhecido. Esperado: tank-map.");
+  }
+
+  if (Number(raw.version) > 1) {
+    throw new Error("A versão deste mapa é mais recente que a suportada pelo editor.");
+  }
+
+  const sourceMeta = raw.meta && typeof raw.meta === "object" ? raw.meta : {};
+  const cols = clampInt(sourceMeta.cols, 40, 4, 200);
+  const rows = clampInt(sourceMeta.rows, 30, 4, 200);
+  const cellSize = clampNumber(sourceMeta.cellSize, 64, 5, 1000);
+
+  const terrainSource = Array.isArray(raw.terrain) ? raw.terrain : [];
+  const heightSource = Array.isArray(raw.heightMap)
+    ? raw.heightMap
+    : (Array.isArray(raw.elevation) ? raw.elevation : []);
+
+  const terrain = Array.from({ length: rows }, (_, y) => {
+    return Array.from({ length: cols }, (_, x) => {
+      const value = terrainSource[y] && terrainSource[y][x];
+      return Object.prototype.hasOwnProperty.call(TERRAIN_DEFS, value) ? value : "grass";
+    });
+  });
+
+  const heightMap = Array.from({ length: rows }, (_, y) => {
+    return Array.from({ length: cols }, (_, x) => {
+      const value = heightSource[y] && Number(heightSource[y][x]);
+      return Number.isFinite(value) ? clamp(Math.round(value), -10, 30) : 0;
+    });
+  });
+
+  const environment = ENVIRONMENTS.includes(sourceMeta.environment)
+    ? sourceMeta.environment
+    : "temperate";
+
+  const sourceObjects = Array.isArray(raw.objects)
+    ? raw.objects
+    : (Array.isArray(raw.entities) ? raw.entities : []);
+
+  const seenIds = new Set();
+  const objects = sourceObjects.slice(0, 5000).map(source => {
+    const item = source && typeof source === "object" ? source : {};
+    const kind = ["prop", "spawn", "objective"].includes(item.kind) ? item.kind : "prop";
+    const type = kind === "prop"
+      ? readString(item.type, "rock", 64)
+      : kind;
+
+    let id = readString(item.id, createId(), 100);
+    if (!id || seenIds.has(id)) id = createId();
+    seenIds.add(id);
+
+    const x = clampNumber(item.x, cellSize / 2, 0, cols * cellSize);
+    const y = clampNumber(item.y, cellSize / 2, 0, rows * cellSize);
+    const rotation = clampNumber(item.rotation, 0, -36000, 36000);
+    const scale = clampNumber(item.scale, 1, 0.1, 5);
+
+    const team = ["blue", "red", "neutral"].includes(item.team) ? item.team : "blue";
+
+    return {
+      id,
+      kind,
+      type,
+      x,
+      y,
+      rotation,
+      scale,
+      name: readString(item.name, type, 100),
+      team,
+      label: readString(item.label, "", 12),
+      properties: safeProperties(item.properties)
+    };
+  });
+
+  return {
+    format: "tank-map",
+    version: 1,
+    meta: {
+      name: readString(sourceMeta.name, "Mapa importado", 100),
+      cols,
+      rows,
+      cellSize,
+      units: "meters",
+      environment,
+      description: readString(sourceMeta.description, "", 1000),
+      createdWith: "WMK Map Studio"
+    },
+    terrain,
+    heightMap,
+    objects
+  };
+}
+
+function makeEntity(kind, type, x, y, extra = {}) {
+  let defaultName = type;
+
+  if (kind === "prop") {
+    defaultName = OBJECT_DEFS[type] ? OBJECT_DEFS[type].label : type;
+  } else if (kind === "spawn") {
+    defaultName = "Spawn " + (extra.team || "blue");
+  } else if (kind === "objective") {
+    defaultName = "Objetivo " + (extra.label || "A");
+  }
+
+  return {
+    id: createId(),
+    kind,
+    type: kind === "prop" ? type : kind,
+    x,
+    y,
+    rotation: Number.isFinite(extra.rotation) ? extra.rotation : 0,
+    scale: Number.isFinite(extra.scale) ? extra.scale : 1,
+    name: extra.name || defaultName,
+    team: extra.team || "blue",
+    label: extra.label || "",
+    properties: safeProperties(extra.properties)
+  };
+}
+
+function createDemoMap() {
+  const demo = createDefaultMap(40, 30, 64);
+  demo.meta.name = "Vale de Treino";
+  demo.meta.environment = "temperate";
+  demo.meta.description = "Mapa de demonstração com rio, estrada, elevação, spawns e objetivo.";
+
+  const cols = demo.meta.cols;
+  const rows = demo.meta.rows;
+
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const hillA = Math.max(0, 7 - Math.hypot(x - 9, y - 8) * 0.72);
+      const hillB = Math.max(0, 5 - Math.hypot(x - 31, y - 24) * 0.68);
+      demo.heightMap[y][x] = Math.round(Math.max(hillA, hillB));
+
+      const riverY = 13 + Math.round(Math.sin(x / 4) * 1.5);
+      const riverDistance = Math.abs(y - riverY);
+
+      if (riverDistance <= 1) {
+        demo.terrain[y][x] = "water";
+        demo.heightMap[y][x] = -1;
+      } else if (riverDistance <= 2) {
+        demo.terrain[y][x] = "sand";
+      }
+    }
+  }
+
+  // Um pequeno lago na zona leste.
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const d = Math.hypot(x - 29, y - 8);
+      if (d < 2.4) {
+        demo.terrain[y][x] = "water";
+        demo.heightMap[y][x] = -1;
+      } else if (d < 3.5 && demo.terrain[y][x] === "grass") {
+        demo.terrain[y][x] = "sand";
+      }
+    }
+  }
+
+  // Estrada principal e um caminho transversal.
+  for (const cell of rasterizeCells(2, 23, 37, 23)) {
+    if (demo.terrain[cell.y] && demo.terrain[cell.y][cell.x] !== undefined) {
+      demo.terrain[cell.y][cell.x] = "road";
+    }
+  }
+
+  for (const cell of rasterizeCells(20, 23, 20, 12)) {
+    if (demo.terrain[cell.y] && demo.terrain[cell.y][cell.x] !== undefined) {
+      demo.terrain[cell.y][cell.x] = "road";
+    }
+  }
+
+  const cellPosition = (x, y) => ({
+    x: (x + 0.5) * demo.meta.cellSize,
+    y: (y + 0.5) * demo.meta.cellSize
+  });
+
+  const blue = cellPosition(3, 23);
+  const red = cellPosition(36, 5);
+  const objective = cellPosition(20, 20);
+
+  demo.objects.push(makeEntity("spawn", "spawn", blue.x, blue.y, {
+    team: "blue",
+    name: "Spawn Azul"
+  }));
+
+  demo.objects.push(makeEntity("spawn", "spawn", red.x, red.y, {
+    team: "red",
+    name: "Spawn Vermelho"
+  }));
+
+  demo.objects.push(makeEntity("objective", "objective", objective.x, objective.y, {
+    label: "A",
+    name: "Objetivo A"
+  }));
+
+  const props = [
+    [7, 7, "tree"], [8, 8, "tree"], [10, 7, "rock"],
+    [14, 19, "bunker"], [16, 19, "wall"], [17, 19, "wall"],
+    [28, 20, "building"], [29, 21, "building"],
+    [32, 10, "wreck"], [34, 11, "rock"],
+    [7, 25, "bush"], [10, 24, "tower"], [31, 25, "crate"]
+  ];
+
+  for (const [x, y, type] of props) {
+    const position = cellPosition(x, y);
+    demo.objects.push(makeEntity("prop", type, position.x, position.y));
+  }
+
+  return demo;
+}
+
+/* Estado e histórico */
+
+function pushHistory() {
+  undoStack.push(cloneData(mapData));
+  if (undoStack.length > 50) undoStack.shift();
+  redoStack = [];
+  updateUndoButtons();
+}
+
+function undo() {
+  if (!undoStack.length) return;
+  redoStack.push(cloneData(mapData));
+  mapData = undoStack.pop();
+  if (!mapData.objects.some(obj => obj.id === selectedId)) selectedId = null;
+  syncMapSettings();
+  renderInspector();
+  updateUndoButtons();
+  render();
+  showToast("Ação desfeita.");
+}
+
+function redo() {
+  if (!redoStack.length) return;
+  undoStack.push(cloneData(mapData));
+  mapData = redoStack.pop();
+  if (!mapData.objects.some(obj => obj.id === selectedId)) selectedId = null;
+  syncMapSettings();
+  renderInspector();
+  updateUndoButtons();
+  render();
+  showToast("Ação refeita.");
+}
+
+function updateUndoButtons() {
+  $("#btnUndo").disabled = undoStack.length === 0;
+  $("#btnRedo").disabled = redoStack.length === 0;
+}
+
+function installMap(raw) {
+  const normalized = normalizeMap(raw);
+  mapData = normalized;
+  undoStack = [];
+  redoStack = [];
+  selectedId = null;
+  strokeVisited.clear();
+  syncMapSettings();
+  renderInspector();
+  updateUndoButtons();
+  fitView();
+  render();
+}
+
+/* Interface */
+
+function buildTerrainPalette() {
+  const container = $("#terrainPalette");
+  container.replaceChildren();
+
+  for (const [key, definition] of Object.entries(TERRAIN_DEFS)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "palette-btn";
+    button.dataset.terrain = key;
+    button.innerHTML =
+      `<span class="swatch" style="background:${definition.color}"></span>` +
+      `<span>${definition.label}</span>`;
+    button.addEventListener("click", () => setCurrentTerrain(key));
+    container.appendChild(button);
+  }
+
+  updateTerrainPalette();
+}
+
+function buildObjectPalette() {
+  const container = $("#objectPalette");
+  container.replaceChildren();
+
+  for (const [key, definition] of Object.entries(OBJECT_DEFS)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "palette-btn";
+    button.dataset.object = key;
+    button.innerHTML =
+      `<span class="object-symbol">${definition.symbol}</span>` +
+      `<span>${definition.label}</span>`;
+    button.addEventListener("click", () => setCurrentObject(key));
+    container.appendChild(button);
+  }
+
+  updateObjectPalette();
+}
+
+function updateTerrainPalette() {
+  document.querySelectorAll("[data-terrain]").forEach(button => {
+    button.classList.toggle("is-active", button.dataset.terrain === currentTerrain);
+  });
+}
+
+function updateObjectPalette() {
+  document.querySelectorAll("[data-object]").forEach(button => {
+    button.classList.toggle("is-active", button.dataset.object === currentObjectType);
+  });
+}
+
+function setCurrentTerrain(key) {
+  if (!TERRAIN_DEFS[key]) return;
+  currentTerrain = key;
+  updateTerrainPalette();
+  setTool("paint");
+}
+
+function setCurrentObject(type) {
+  if (!OBJECT_DEFS[type]) return;
+  currentObjectType = type;
+  updateObjectPalette();
+  setTool("place");
+}
+
+function setTool(tool) {
+  if (!TOOL_INFO[tool]) return;
+  currentTool = tool;
+
+  document.querySelectorAll(".tool-btn").forEach(button => {
+    button.classList.toggle("is-active", button.dataset.tool === tool);
+  });
+
+  $("#toolName").textContent = TOOL_INFO[tool].label;
+  $("#toolDescription").textContent = TOOL_INFO[tool].description;
+
+  if (tool === "select") {
+    canvas.style.cursor = "default";
+  } else if (tool === "place" || tool === "spawn" || tool === "objective") {
+    canvas.style.cursor = "crosshair";
+  } else {
+    canvas.style.cursor = "crosshair";
+  }
+
+  scheduleRender();
+}
+
+function syncMapSettings() {
+  $("#mapName").value = mapData.meta.name;
+  $("#mapCols").value = mapData.meta.cols;
+  $("#mapRows").value = mapData.meta.rows;
+  $("#cellSize").value = mapData.meta.cellSize;
+  $("#environment").value = mapData.meta.environment;
+  $("#mapDescription").value = mapData.meta.description || "";
+}
+
+function applyMapSettings() {
+  const name = $("#mapName").value.trim() || "Mapa sem nome";
+  const cols = clampInt($("#mapCols").value, mapData.meta.cols, 4, 200);
+  const rows = clampInt($("#mapRows").value, mapData.meta.rows, 4, 200);
+  const cellSize = clampNumber($("#cellSize").value, mapData.meta.cellSize, 5, 1000);
+  const environment = ENVIRONMENTS.includes($("#environment").value)
+    ? $("#environment").value
+    : "temperate";
+  const description = $("#mapDescription").value.slice(0, 1000);
+
+  const changed =
+    name !== mapData.meta.name ||
+    cols !== mapData.meta.cols ||
+    rows !== mapData.meta.rows ||
+    cellSize !== mapData.meta.cellSize ||
+    environment !== mapData.meta.environment ||
+    description !== mapData.meta.description;
+
+  if (!changed) {
+    showToast("As configurações já estão atualizadas.");
+    return;
+  }
+
+  pushHistory();
+
+  const oldTerrain = mapData.terrain;
+  const oldHeight = mapData.heightMap;
+
+  const newTerrain = Array.from({ length: rows }, (_, y) => {
+    return Array.from({ length: cols }, (_, x) => {
+      return oldTerrain[y] && oldTerrain[y][x] ? oldTerrain[y][x] : "grass";
+    });
+  });
+
+  const newHeight = Array.from({ length: rows }, (_, y) => {
+    return Array.from({ length: cols }, (_, x) => {
+      return oldHeight[y] && Number.isFinite(oldHeight[y][x]) ? oldHeight[y][x] : 0;
+    });
+  });
+
+  mapData.meta.name = name;
+  mapData.meta.cols = cols;
+  mapData.meta.rows = rows;
+  mapData.meta.cellSize = cellSize;
+  mapData.meta.environment = environment;
+  mapData.meta.description = description;
+  mapData.terrain = newTerrain;
+  mapData.heightMap = newHeight;
+
+  const worldWidth = cols * cellSize;
+  const worldHeight = rows * cellSize;
+  for (const object of mapData.objects) {
+    object.x = clamp(object.x, 0, worldWidth);
+    object.y = clamp(object.y, 0, worldHeight);
+  }
+
+  syncMapSettings();
+  fitView();
+  render();
+  showToast("Configurações do mapa aplicadas.");
+}
+
+/* Inspector */
+
+function getSelectedObject() {
+  return mapData.objects.find(object => object.id === selectedId) || null;
+}
+
+function renderInspector() {
+  const object = getSelectedObject();
+  $("#emptyInspector").hidden = Boolean(object);
+  $("#objectInspector").hidden = !object;
+  $("#propsError").textContent = "";
+
+  if (!object) return;
+
+  let kindText;
+  if (object.kind === "prop") {
+    kindText = "Objeto: " + (OBJECT_DEFS[object.type]?.label || object.type);
+  } else if (object.kind === "spawn") {
+    kindText = "Ponto de nascimento";
+  } else {
+    kindText = "Objetivo";
+  }
+
+  $("#selectedKind").textContent = kindText;
+  $("#entityName").value = object.name || "";
+  $("#entityX").value = Number(object.x.toFixed(1));
+  $("#entityY").value = Number(object.y.toFixed(1));
+  $("#entityRotation").value = Number(object.rotation.toFixed(1));
+  $("#entityScale").value = Number(object.scale.toFixed(2));
+
+  $("#spawnFields").hidden = object.kind !== "spawn";
+  $("#objectiveFields").hidden = object.kind !== "objective";
+
+  if (object.kind === "spawn") {
+    $("#entityTeam").value = object.team || "blue";
+  }
+
+  if (object.kind === "objective") {
+    $("#entityLabel").value = object.label || "";
+  }
+
+  $("#entityProperties").value = JSON.stringify(object.properties || {}, null, 2);
+}
+
+function commitSelectedObject(change) {
+  const object = getSelectedObject();
+  if (!object) return;
+
+  pushHistory();
+  change(object);
+  renderInspector();
+  render();
+}
+
+function duplicateSelected() {
+  const object = getSelectedObject();
+  if (!object) return;
+
+  pushHistory();
+
+  const copy = cloneData(object);
+  copy.id = createId();
+  copy.x = clamp(copy.x + mapData.meta.cellSize * 0.5, 0, mapData.meta.cols * mapData.meta.cellSize);
+  copy.y = clamp(copy.y + mapData.meta.cellSize * 0.5, 0, mapData.meta.rows * mapData.meta.cellSize);
+  copy.name = (copy.name || "Objeto") + " (cópia)";
+  mapData.objects.push(copy);
+  selectedId = copy.id;
+
+  renderInspector();
+  render();
+}
+
+function deleteSelected() {
+  const object = getSelectedObject();
+  if (!object) return;
+
+  pushHistory();
+  mapData.objects = mapData.objects.filter(item => item.id !== selectedId);
+  selectedId = null;
+  renderInspector();
+  render();
+}
+
+/* Edição no inspector */
+
+$("#entityName").addEventListener("change", () => {
+  const value = $("#entityName").value.trim() || "Objeto";
+  commitSelectedObject(object => object.name = value);
+});
+
+$("#entityX").addEventListener("change", () => {
+  const value = Number($("#entityX").value);
+  if (!Number.isFinite(value)) return renderInspector();
+  commitSelectedObject(object => {
+    object.x = clamp(value, 0, mapData.meta.cols * mapData.meta.cellSize);
+  });
+});
+
+$("#entityY").addEventListener("change", () => {
+  const value = Number($("#entityY").value);
+  if (!Number.isFinite(value)) return renderInspector();
+  commitSelectedObject(object => {
+    object.y = clamp(value, 0, mapData.meta.rows * mapData.meta.cellSize);
+  });
+});
+
+$("#entityRotation").addEventListener("change", () => {
+  const value = Number($("#entityRotation").value);
+  if (!Number.isFinite(value)) return renderInspector();
+  commitSelectedObject(object => object.rotation = value);
+});
+
+$("#entityScale").addEventListener("change", () => {
+  const value = Number($("#entityScale").value);
+  if (!Number.isFinite(value)) return renderInspector();
+  commitSelectedObject(object => object.scale = clamp(value, 0.1, 5));
+});
+
+$("#entityTeam").addEventListener("change", () => {
+  const value = $("#entityTeam").value;
+  commitSelectedObject(object => {
+    object.team = ["blue", "red", "neutral"].includes(value) ? value : "blue";
+  });
+});
+
+$("#entityLabel").addEventListener("change", () => {
+  const value = $("#entityLabel").value.trim().slice(0, 12) || "A";
+  commitSelectedObject(object => object.label = value);
+});
+
+$("#entityProperties").addEventListener("change", () => {
+  const text = $("#entityProperties").value;
+
+  try {
+    const parsed = JSON.parse(text || "{}");
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      throw new Error("As propriedades precisam ser um objeto JSON.");
+    }
+
+    $("#propsError").textContent = "";
+    commitSelectedObject(object => object.properties = safeProperties(parsed));
+  } catch (error) {
+    $("#propsError").textContent = error.message || "JSON inválido.";
+  }
+});
+
+/* Terreno e pincel */
+
+function worldToCell(point) {
+  const cellSize = mapData.meta.cellSize;
+  return {
+    x: Math.floor(point.x / cellSize),
+    y: Math.floor(point.y / cellSize)
+  };
+}
+
+function isValidCell(x, y) {
+  return x >= 0 && y >= 0 && x < mapData.meta.cols && y < mapData.meta.rows;
+}
+
+function getBrushRadius() {
+  return Number($("#brushSize").value) || 1;
+}
+
+function applyBrushCells(centerX, centerY) {
+  const radius = getBrushRadius();
+  const cellCount = radius * radius;
+  const minX = centerX - radius;
+  const maxX = centerX + radius;
+  const minY = centerY - radius;
+  const maxY = centerY + radius;
+
+  for (let y = minY; y <= maxY; y++) {
+    for (let x = minX; x <= maxX; x++) {
+      const dx = x - centerX;
+      const dy = y - centerY;
+
+      if (dx * dx + dy * dy > cellCount) continue;
+      if (!isValidCell(x, y)) continue;
+
+      if (currentTool === "paint" || currentTool === "line") {
+        mapData.terrain[y][x] = currentTerrain;
+      } else if (currentTool === "erase") {
+        mapData.terrain[y][x] = "grass";
+        mapData.heightMap[y][x] = 0;
+      } else if (["raise", "lower", "smooth"].includes(currentTool)) {
+        const key = x + "," + y;
+        if (strokeVisited.has(key)) continue;
+        strokeVisited.add(key);
+
+        if (currentTool === "raise") {
+          mapData.heightMap[y][x] = clamp(mapData.heightMap[y][x] + 1, -10, 30);
+        } else if (currentTool === "lower") {
+          mapData.heightMap[y][x] = clamp(mapData.heightMap[y][x] - 1, -10, 30);
+        } else {
+          let sum = 0;
+          let count = 0;
+
+          for (let ny = y - 1; ny <= y + 1; ny++) {
+            for (let nx = x - 1; nx <= x + 1; nx++) {
+              if (!isValidCell(nx, ny)) continue;
+              sum += mapData.heightMap[ny][nx];
+              count++;
+            }
+          }
+
+          if (count > 0) {
+            mapData.heightMap[y][x] = clamp(Math.round(sum / count), -10, 30);
+          }
+        }
+      }
+    }
+  }
+}
+
+function rasterizeCells(x0, y0, x1, y1) {
+  const points = [];
+  let x = x0;
+  let y = y0;
+  const dx = Math.abs(x1 - x0);
+  const sx = x0 < x1 ? 1 : -1;
+  const dy = -Math.abs(y1 - y0);
+  const sy = y0 < y1 ? 1 : -1;
+  let error = dx + dy;
+
+  while (true) {
+    points.push({ x, y });
+    if (x === x1 && y === y1) break;
+
+    const twiceError = 2 * error;
+    if (twiceError >= dy) {
+      error += dy;
+      x += sx;
+    }
+    if (twiceError <= dx) {
+      error += dx;
+      y += sy;
+    }
+  }
+
+  return points;
+}
+
+function applyBrushSegment(fromPoint, toPoint) {
+  const start = worldToCell(fromPoint);
+  const end = worldToCell(toPoint);
+
+  for (const cell of rasterizeCells(start.x, start.y, end.x, end.y)) {
+    applyBrushCells(cell.x, cell.y);
+  }
+}
+
+function applyTerrainLine(startPoint, endPoint) {
+  const start = worldToCell(startPoint);
+  const end = worldToCell(endPoint);
+
+  for (const cell of rasterizeCells(start.x, start.y, end.x, end.y)) {
+    applyBrushCells(cell.x, cell.y);
+  }
+}
+
+/* Objetos e seleção */
+
+function objectHitRadius(object) {
+  const cellSize = mapData.meta.cellSize;
+  if (object.kind !== "prop") return cellSize * 0.38 * (object.scale || 1);
+
+  const size = OBJECT_DEFS[object.type]?.size || 0.5;
+  return cellSize * size * 0.72 * (object.scale || 1);
+}
+
+function hitTest(point) {
+  for (let i = mapData.objects.length - 1; i >= 0; i--) {
+    const object = mapData.objects[i];
+    const distance = Math.hypot(object.x - point.x, object.y - point.y);
+    if (distance <= objectHitRadius(object) + mapData.meta.cellSize * 0.12) {
+      return object;
+    }
+  }
+  return null;
+}
+
+function pointInsideMap(point) {
+  return point.x >= 0 &&
+    point.y >= 0 &&
+    point.x < mapData.meta.cols * mapData.meta.cellSize &&
+    point.y < mapData.meta.rows * mapData.meta.cellSize;
+}
+
+function placeEntity(kind, point) {
+  if (!pointInsideMap(point)) return;
+
+  pushHistory();
+
+  const x = clamp(point.x, 0, mapData.meta.cols * mapData.meta.cellSize);
+  const y = clamp(point.y, 0, mapData.meta.rows * mapData.meta.cellSize);
+
+  let object;
+
+  if (kind === "prop") {
+    object = makeEntity("prop", currentObjectType, x, y);
+  } else if (kind === "spawn") {
+    const team = $("#spawnTeam").value;
+    object = makeEntity("spawn", "spawn", x, y, {
+      team,
+      name: "Spawn " + team
+    });
+  } else {
+    const label = $("#objectiveLabel").value.trim().slice(0, 12) || "A";
+    object = makeEntity("objective", "objective", x, y, {
+      label,
+      name: "Objetivo " + label
+    });
+  }
+
+  mapData.objects.push(object);
+  selectedId = object.id;
+  renderInspector();
+  render();
+}
+
+function eraseAt(point) {
+  const hit = hitTest(point);
+
+  if (hit) {
+    mapData.objects = mapData.objects.filter(object => object.id !== hit.id);
+    if (selectedId === hit.id) selectedId = null;
+    return;
+  }
+
+  const cell = worldToCell(point);
+  if (isValidCell(cell.x, cell.y)) {
+    applyBrushCells(cell.x, cell.y);
+  }
+}
+
+/* Eventos do canvas */
+
+function screenToWorld(event) {
+  const rect = canvas.getBoundingClientRect();
+  const screenX = event.clientX - rect.left;
+  const screenY = event.clientY - rect.top;
+
+  return {
+    x: (screenX - view.x) / view.scale,
+    y: (screenY - view.y) / view.scale
+  };
+}
+
+function updateCoordinateStatus(point) {
+  if (!point || !pointInsideMap(point)) {
+    $("#coordinateStatus").textContent = "Fora do mapa";
+    return;
+  }
+
+  const cell = worldToCell(point);
+  const terrain = mapData.terrain[cell.y][cell.x];
+  const height = mapData.heightMap[cell.y][cell.x];
+
+  $("#coordinateStatus").textContent =
+    `X ${point.x.toFixed(0)} m · Y ${point.y.toFixed(0)} m · ` +
+    `célula ${cell.x},${cell.y} · ${TERRAIN_DEFS[terrain].label} · cota ${height}`;
+}
+
+function beginPan(event) {
+  drag = {
+    kind: "pan",
+    startClientX: event.clientX,
+    startClientY: event.clientY,
+    startViewX: view.x,
+    startViewY: view.y
+  };
+  canvas.style.cursor = "grabbing";
+}
+
+canvas.addEventListener("contextmenu", event => event.preventDefault());
+
+canvas.addEventListener("pointerdown", event => {
+  event.preventDefault();
+
+  const point = screenToWorld(event);
+  pointerWorld = point;
+  updateCoordinateStatus(point);
+
+  if (event.button === 1 || event.button === 2 || spaceDown) {
+    beginPan(event);
+    try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
+    scheduleRender();
+    return;
+  }
+
+  canvas.focus({ preventScroll: true });
+
+  if (currentTool === "select") {
+    const hit = hitTest(point);
+    selectedId = hit ? hit.id : null;
+    renderInspector();
+
+    if (hit) {
+      drag = {
+        kind: "move",
+        id: hit.id,
+        startWorld: point,
+        offsetX: hit.x - point.x,
+        offsetY: hit.y - point.y,
+        changed: false
+      };
+    }
+  } else if (currentTool === "paint" || currentTool === "raise" ||
+             currentTool === "lower" || currentTool === "smooth") {
+    pushHistory();
+    strokeVisited.clear();
+    drag = { kind: "brush", lastWorld: point };
+    applyBrushCells(worldToCell(point).x, worldToCell(point).y);
+  } else if (currentTool === "line") {
+    pushHistory();
+    strokeVisited.clear();
+    lineStartWorld = point;
+    drag = { kind: "line", startWorld: point };
+  } else if (currentTool === "place") {
+    placeEntity("prop", point);
+  } else if (currentTool === "spawn") {
+    placeEntity("spawn", point);
+  } else if (currentTool === "objective") {
+    placeEntity("objective", point);
+  } else if (currentTool === "erase") {
+    pushHistory();
+    strokeVisited.clear();
+    drag = { kind: "erase", lastWorld: point };
+    eraseAt(point);
+    renderInspector();
+  }
+
+  try { canvas.setPointerCapture(event.pointerId); } catch (_) {}
+  scheduleRender();
+});
+
+canvas.addEventListener("pointermove", event => {
+  const point = screenToWorld(event);
+  pointerWorld = point;
+  updateCoordinateStatus(point);
+
+  if (!drag) {
+    scheduleRender();
+    return;
+  }
+
+  if (drag.kind === "pan") {
+    view.x = drag.startViewX + (event.clientX - drag.startClientX);
+    view.y = drag.startViewY + (event.clientY - drag.startClientY);
+  } else if (drag.kind === "move") {
+    const object = mapData.objects.find(item => item.id === drag.id);
+
+    if (object) {
+      const distanceInPixels = Math.hypot(
+        point.x - drag.startWorld.x,
+        point.y - drag.startWorld.y
+      ) * view.scale;
+
+      if (!drag.changed && distanceInPixels > 2) {
+        pushHistory();
+        drag.changed = true;
+      }
+
+      if (drag.changed) {
+        object.x = clamp(
+          point.x + drag.offsetX,
+          0,
+          mapData.meta.cols * mapData.meta.cellSize
+        );
+        object.y = clamp(
+          point.y + drag.offsetY,
+          0,
+          mapData.meta.rows * mapData.meta.cellSize
+        );
+      }
+    }
+  } else if (drag.kind === "brush") {
+    applyBrushSegment(drag.lastWorld, point);
+    drag.lastWorld = point;
+  } else if (drag.kind === "erase") {
+    const start = worldToCell(drag.lastWorld);
+    const end = worldToCell(point);
+    const cellSize = mapData.meta.cellSize;
+
+    for (const cell of rasterizeCells(start.x, start.y, end.x, end.y)) {
+      eraseAt({
+        x: (cell.x + 0.5) * cellSize,
+        y: (cell.y + 0.5) * cellSize
+      });
+    }
+
+    drag.lastWorld = point;
+  }
+
+  scheduleRender();
+});
+
+function finishPointer(event) {
+  if (!drag) return;
+
+  const point = screenToWorld(event);
+
+  if (drag.kind === "line") {
+    applyTerrainLine(drag.startWorld, point);
+    lineStartWorld = null;
+  }
+
+  if (drag.kind === "move" && drag.changed) {
+    renderInspector();
+  }
+
+  if (drag.kind === "erase") {
+    renderInspector();
+  }
+
+  drag = null;
+  strokeVisited.clear();
+  canvas.style.cursor = currentTool === "select" ? "default" : "crosshair";
+  scheduleRender();
+}
+
+canvas.addEventListener("pointerup", finishPointer);
+canvas.addEventListener("pointercancel", finishPointer);
+
+canvas.addEventListener("wheel", event => {
+  event.preventDefault();
+
+  const rect = canvas.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+  const factor = event.deltaY < 0 ? 1.12 : 1 / 1.12;
+
+  zoomAt(x, y, factor);
+}, { passive: false });
+
+/* Zoom e vista */
+
+function fitView() {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width < 1 || rect.height < 1) return;
+
+  const worldWidth = mapData.meta.cols * mapData.meta.cellSize;
+  const worldHeight = mapData.meta.rows * mapData.meta.cellSize;
+  const margin = 54;
+
+  view.scale = clamp(
+    Math.min(
+      (rect.width - margin * 2) / worldWidth,
+      (rect.height - margin * 2) / worldHeight
+    ),
+    0.025,
+    3
+  );
+
+  view.x = (rect.width - worldWidth * view.scale) / 2;
+  view.y = (rect.height - worldHeight * view.scale) / 2;
+
+  render();
+}
+
+function zoomAt(screenX, screenY, factor) {
+  const oldScale = view.scale;
+  const worldX = (screenX - view.x) / oldScale;
+  const worldY = (screenY - view.y) / oldScale;
+
+  view.scale = clamp(oldScale * factor, 0.025, 3);
+  view.x = screenX - worldX * view.scale;
+  view.y = screenY - worldY * view.scale;
+
+  render();
+}
+
+function zoomFromCenter(factor) {
+  const rect = canvas.getBoundingClientRect();
+  zoomAt(rect.width / 2, rect.height / 2, factor);
+}
+
+/* Desenho */
+
+function shadeHex(hex, amount) {
+  const value = parseInt(hex.slice(1), 16);
+  const r = clamp((value >> 16) + amount, 0, 255);
+  const g = clamp(((value >> 8) & 255) + amount, 0, 255);
+  const b = clamp((value & 255) + amount, 0, 255);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+function drawTileTexture(type, x, y, cellSize, seed) {
+  if (cellSize * view.scale < 22) return;
+
+  ctx.save();
+  ctx.lineWidth = 1 / Math.max(view.scale, 0.025);
+
+  if (type === "water") {
+    ctx.strokeStyle = "rgba(220, 240, 245, .24)";
+
+    for (let i = 0; i < 2; i++) {
+      const yy = y + cellSize * (0.28 + i * 0.35);
+      const offset = ((seed >> (i + 1)) % 20) / 100;
+      ctx.beginPath();
+      ctx.moveTo(x + cellSize * (0.16 + offset), yy);
+      ctx.lineTo(x + cellSize * (0.53 + offset), yy);
+      ctx.stroke();
+    }
+  } else if (type === "grass" || type === "sand" || type === "rock") {
+    const color = type === "grass"
+      ? "rgba(25, 38, 23, .23)"
+      : type === "sand"
+        ? "rgba(75, 55, 31, .2)"
+        : "rgba(255, 255, 255, .17)";
+
+    ctx.fillStyle = color;
+
+    for (let i = 0; i < 3; i++) {
+      const px = x + cellSize * (0.18 + (((seed >> (i * 3)) & 15) / 22));
+      const py = y + cellSize * (0.18 + (((seed >> (i * 2 + 1)) & 15) / 22));
+      const dot = Math.max(1 / view.scale, cellSize * 0.035);
+      ctx.fillRect(px, py, dot, dot);
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawMapTiles() {
+  const cellSize = mapData.meta.cellSize;
+
+  for (let y = 0; y < mapData.meta.rows; y++) {
+    for (let x = 0; x < mapData.meta.cols; x++) {
+      const type = mapData.terrain[y][x];
+      const definition = TERRAIN_DEFS[type] || TERRAIN_DEFS.grass;
+      const elevation = mapData.heightMap[y][x] || 0;
+      const seed = ((x * 73856093) ^ (y * 19349663)) >>> 0;
+      const variation = (seed % 7) - 3;
+      const shade = clamp(elevation * 2 + variation, -30, 30);
+
+      ctx.fillStyle = shadeHex(definition.color, shade);
+      ctx.fillRect(x * cellSize, y * cellSize, cellSize + 0.25, cellSize + 0.25);
+
+      drawTileTexture(type, x * cellSize, y * cellSize, cellSize, seed);
+    }
+  }
+}
+
+function drawElevation() {
+  const cellSize = mapData.meta.cellSize;
+  const cols = mapData.meta.cols;
+  const rows = mapData.meta.rows;
+
+  ctx.save();
+  ctx.lineWidth = 1 / Math.max(view.scale, 0.025);
+  ctx.strokeStyle = "rgba(255, 255, 255, .22)";
+  ctx.beginPath();
+
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      const current = mapData.heightMap[y][x];
+
+      if (x + 1 < cols && current !== mapData.heightMap[y][x + 1]) {
+        ctx.moveTo((x + 1) * cellSize, y * cellSize);
+        ctx.lineTo((x + 1) * cellSize, (y + 1) * cellSize);
+      }
+
+      if (y + 1 < rows && current !== mapData.heightMap[y + 1][x]) {
+        ctx.moveTo(x * cellSize, (y + 1) * cellSize);
+        ctx.lineTo((x + 1) * cellSize, (y + 1) * cellSize);
+      }
+    }
+  }
+
+  ctx.stroke();
+
+  if (cellSize * view.scale > 24) {
+    ctx.fillStyle = "rgba(255,255,255,.65)";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `${12 / view.scale}px sans-serif`;
+
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        const height = mapData.heightMap[y][x];
+        if (height === 0) continue;
+
+        ctx.fillText(
+          String(height),
+          (x + 0.5) * cellSize,
+          (y + 0.5) * cellSize
+        );
+      }
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawGrid() {
+  const cellSize = mapData.meta.cellSize;
+  const cols = mapData.meta.cols;
+  const rows = mapData.meta.rows;
+
+  ctx.save();
+  ctx.strokeStyle = "rgba(12, 17, 22, .58)";
+  ctx.lineWidth = 1 / Math.max(view.scale, 0.025);
+  ctx.beginPath();
+
+  for (let x = 0; x <= cols; x++) {
+    ctx.moveTo(x * cellSize, 0);
+    ctx.lineTo(x * cellSize, rows * cellSize);
+  }
+
+  for (let y = 0; y <= rows; y++) {
+    ctx.moveTo(0, y * cellSize);
+    ctx.lineTo(cols * cellSize, y * cellSize);
+  }
+
+  ctx.stroke();
+  ctx.restore();
+}
+
+function drawEntity(object) {
+  const cellSize = mapData.meta.cellSize;
+  const scale = clamp(object.scale || 1, 0.1, 5);
+  const selected = object.id === selectedId;
+
+  ctx.save();
+  ctx.translate(object.x, object.y);
+  ctx.rotate((object.rotation || 0) * Math.PI / 180);
+
+  if (object.kind === "spawn" || object.kind === "objective") {
+    const radius = cellSize * 0.23 * scale;
+    let color = "#e9c65a";
+
+    if (object.kind === "spawn") {
+      color = object.team === "red"
+        ? "#e4695f"
+        : object.team === "neutral"
+          ? "#c5cbd0"
+          : "#59b5ee";
+    }
+
+    ctx.fillStyle = color;
+    ctx.strokeStyle = "#111820";
+    ctx.lineWidth = 3 / Math.max(view.scale, 0.025);
+
+    if (object.kind === "objective") {
+      ctx.beginPath();
+      ctx.moveTo(0, -radius);
+      ctx.lineTo(radius, 0);
+      ctx.lineTo(0, radius);
+      ctx.lineTo(-radius, 0);
+      ctx.closePath();
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, radius, 0, Math.PI * 2);
+    }
+
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = "#17212a";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.font = `bold ${14 / Math.max(view.scale, 0.025)}px sans-serif`;
+    ctx.fillText(object.kind === "spawn" ? "S" : (object.label || "A"), 0, 0);
+
+    if (selected) {
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = 2 / Math.max(view.scale, 0.025);
+      ctx.setLineDash([5 / view.scale, 4 / view.scale]);
+      ctx.beginPath();
+      ctx.arc(0, 0, radius * 1.65, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.restore();
+
+    const label = object.kind === "spawn"
+      ? (object.name || "Spawn")
+      : (object.label || "Objetivo");
+
+    ctx.save();
+    ctx.fillStyle = "#ffffff";
+    ctx.strokeStyle = "#111820";
+    ctx.lineWidth = 3 / Math.max(view.scale, 0.025);
+    ctx.font = `bold ${11 / Math.max(view.scale, 0.025)}px sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    ctx.strokeText(label, object.x, object.y + radius + 3 / view.scale);
+    ctx.fillText(label, object.x, object.y + radius + 3 / view.scale);
+    ctx.restore();
+    return;
+  }
+
+  const definition = OBJECT_DEFS[object.type];
+  const size = cellSize * (definition?.size || 0.5) * scale;
+  const half = size / 2;
+  const lineWidth = 2 / Math.max(view.scale, 0.025);
+
+  ctx.lineWidth = lineWidth;
+  ctx.strokeStyle = "#182018";
+
+  switch (object.type) {
+    case "tree":
+      ctx.fillStyle = "#60452d";
+      ctx.fillRect(-size * 0.09, size * 0.04, size * 0.18, size * 0.42);
+      ctx.fillStyle = "#31583b";
+      ctx.beginPath();
+      ctx.arc(-size * 0.17, -size * 0.08, size * 0.28, 0, Math.PI * 2);
+      ctx.arc(size * 0.14, -size * 0.14, size * 0.29, 0, Math.PI * 2);
+      ctx.arc(0, size * 0.12, size * 0.28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#203b2b";
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.42, 0, Math.PI * 2);
+      ctx.stroke();
+      break;
+
+    case "rock":
+      ctx.fillStyle = "#929798";
+      ctx.beginPath();
+      ctx.moveTo(-half * 0.9, -half * 0.12);
+      ctx.lineTo(-half * 0.52, -half * 0.78);
+      ctx.lineTo(half * 0.2, -half * 0.92);
+      ctx.lineTo(half * 0.91, -half * 0.25);
+      ctx.lineTo(half * 0.61, half * 0.66);
+      ctx.lineTo(-half * 0.2, half * 0.82);
+      ctx.lineTo(-half * 0.84, half * 0.42);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      break;
+
+    case "building":
+      ctx.fillStyle = "#c4b28a";
+      ctx.fillRect(-half * 0.72, -half * 0.58, size * 0.72, size * 0.72);
+      ctx.strokeRect(-half * 0.72, -half * 0.58, size * 0.72, size * 0.72);
+      ctx.fillStyle = "#873f36";
+      ctx.beginPath();
+      ctx.moveTo(-half * 0.88, -half * 0.58);
+      ctx.lineTo(0, -half * 1.03);
+      ctx.lineTo(half * 0.88, -half * 0.58);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#4e4537";
+      ctx.fillRect(-size * 0.09, size * 0.10, size * 0.18, size * 0.25);
+      break;
+
+    case "bunker":
+      ctx.fillStyle = "#535c59";
+      ctx.fillRect(-half, -half * 0.62, size, size * 0.72);
+      ctx.strokeRect(-half, -half * 0.62, size, size * 0.72);
+      ctx.fillStyle = "#202725";
+      ctx.fillRect(-half * 0.45, -half * 0.16, size * 0.9, size * 0.13);
+      break;
+
+    case "wall":
+      ctx.fillStyle = "#8c8d87";
+      ctx.fillRect(-half, -half * 0.34, size, size * 0.68);
+      ctx.strokeRect(-half, -half * 0.34, size, size * 0.68);
+      ctx.strokeStyle = "#c6c4ba";
+      ctx.beginPath();
+      ctx.moveTo(-half, 0);
+      ctx.lineTo(half, 0);
+      ctx.stroke();
+      break;
+
+    case "wreck":
+      ctx.fillStyle = "#55483d";
+      ctx.beginPath();
+      ctx.moveTo(-half, -half * 0.35);
+      ctx.lineTo(-half * 0.45, -half * 0.85);
+      ctx.lineTo(half * 0.44, -half * 0.68);
+      ctx.lineTo(half, -half * 0.05);
+      ctx.lineTo(half * 0.62, half * 0.68);
+      ctx.lineTo(-half * 0.25, half * 0.82);
+      ctx.lineTo(-half * 0.85, half * 0.31);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = "#cc7b53";
+      ctx.beginPath();
+      ctx.moveTo(-half * 0.34, -half * 0.35);
+      ctx.lineTo(half * 0.34, half * 0.38);
+      ctx.moveTo(half * 0.34, -half * 0.35);
+      ctx.lineTo(-half * 0.34, half * 0.38);
+      ctx.stroke();
+      break;
+
+    case "bush":
+      ctx.fillStyle = "#41683d";
+      ctx.beginPath();
+      ctx.arc(-half * 0.3, 0, half * 0.55, 0, Math.PI * 2);
+      ctx.arc(half * 0.25, -half * 0.15, half * 0.52, 0, Math.PI * 2);
+      ctx.arc(half * 0.1, half * 0.28, half * 0.48, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#29442c";
+      ctx.beginPath();
+      ctx.arc(0, 0, half * 0.95, 0, Math.PI * 2);
+      ctx.stroke();
+      break;
+
+    case "tower":
+      ctx.fillStyle = "#8b8a7d";
+      ctx.beginPath();
+      ctx.arc(0, 0, half * 0.72, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#454941";
+      ctx.fillRect(-half * 0.13, -half * 0.86, half * 0.26, half * 0.9);
+      break;
+
+    case "crate":
+      ctx.fillStyle = "#a47a4b";
+      ctx.fillRect(-half * 0.7, -half * 0.7, size * 0.7, size * 0.7);
+      ctx.strokeRect(-half * 0.7, -half * 0.7, size * 0.7, size * 0.7);
+      ctx.beginPath();
+      ctx.moveTo(-half * 0.65, -half * 0.65);
+      ctx.lineTo(half * 0.65, half * 0.65);
+      ctx.moveTo(half * 0.65, -half * 0.65);
+      ctx.lineTo(-half * 0.65, half * 0.65);
+      ctx.stroke();
+      break;
+
+    default:
+      ctx.fillStyle = "#969b9d";
+      ctx.fillRect(-half * 0.6, -half * 0.6, size * 0.6, size * 0.6);
+      ctx.strokeRect(-half * 0.6, -half * 0.6, size * 0.6, size * 0.6);
+      break;
+  }
+
+  if (selected) {
+    ctx.strokeStyle = "#ffffff";
+    ctx.lineWidth = 2 / Math.max(view.scale, 0.025);
+    ctx.setLineDash([5 / view.scale, 4 / view.scale]);
+    ctx.beginPath();
+    ctx.ellipse(0, 0, size * 0.68, size * 0.68, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  ctx.restore();
+}
+
+function drawObjects() {
+  for (const object of mapData.objects) {
+    drawEntity(object);
+  }
+}
+
+function drawPreview() {
+  if (!pointerWorld || !pointInsideMap(pointerWorld)) return;
+
+  if (currentTool === "line" && lineStartWorld) {
+    const color = TERRAIN_DEFS[currentTerrain].color;
+    const radius = getBrushRadius();
+    ctx.save();
+    ctx.globalAlpha = 0.48;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = mapData.meta.cellSize * Math.max(1, radius * 2 - 1);
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(lineStartWorld.x, lineStartWorld.y);
+    ctx.lineTo(pointerWorld.x, pointerWorld.y);
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  if (!["paint", "raise", "lower", "smooth", "erase"].includes(currentTool)) return;
+
+  const cell = worldToCell(pointerWorld);
+  const cellSize = mapData.meta.cellSize;
+  const centerX = (cell.x + 0.5) * cellSize;
+  const centerY = (cell.y + 0.5) * cellSize;
+  const radius = (getBrushRadius() + 0.48) * cellSize;
+
+  let color = "#ffffff";
+  if (currentTool === "paint") color = TERRAIN_DEFS[currentTerrain].color;
+  if (currentTool === "raise") color = "#9ae18d";
+  if (currentTool === "lower") color = "#76b8e7";
+  if (currentTool === "smooth") color = "#f0cf76";
+  if (currentTool === "erase") color = "#e16c62";
+
+  ctx.save();
+  ctx.globalAlpha = 0.22;
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.globalAlpha = 0.9;
+  ctx.strokeStyle = color;
+  ctx.lineWidth = 2 / Math.max(view.scale, 0.025);
+  ctx.setLineDash([5 / view.scale, 4 / view.scale]);
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+function render() {
+  const rect = canvas.getBoundingClientRect();
+  if (rect.width < 1 || rect.height < 1) return;
+
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  const targetWidth = Math.round(rect.width * dpr);
+  const targetHeight = Math.round(rect.height * dpr);
+
+  if (canvas.width !== targetWidth || canvas.height !== targetHeight) {
+    canvas.width = targetWidth;
+    canvas.height = targetHeight;
+  }
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, rect.width, rect.height);
+  ctx.fillStyle = "#101720";
+  ctx.fillRect(0, 0, rect.width, rect.height);
+
+  const worldWidth = mapData.meta.cols * mapData.meta.cellSize;
+  const worldHeight = mapData.meta.rows * mapData.meta.cellSize;
+
+  ctx.save();
+  ctx.translate(view.x, view.y);
+  ctx.scale(view.scale, view.scale);
+
+  ctx.fillStyle = "#29343a";
+  ctx.fillRect(0, 0, worldWidth, worldHeight);
+
+  drawMapTiles();
+
+  if ($("#showElevation").checked) {
+    drawElevation();
+  }
+
+  if ($("#showGrid").checked) {
+    drawGrid();
+  }
+
+  drawObjects();
+  drawPreview();
+
+  ctx.strokeStyle = "#d0d7dd";
+  ctx.lineWidth = 2 / Math.max(view.scale, 0.025);
+  ctx.strokeRect(0, 0, worldWidth, worldHeight);
+
+  ctx.restore();
+
+  updateSummary();
+  $("#zoomValue").textContent = Math.round(view.scale * 100) + "%";
+}
+
+let renderScheduled = false;
+
+function scheduleRender() {
+  if (renderScheduled) return;
+  renderScheduled = true;
+
+  requestAnimationFrame(() => {
+    renderScheduled = false;
+    render();
+  });
+}
+
+function updateSummary() {
+  const meta = mapData.meta;
+  const props = mapData.objects.filter(object => object.kind === "prop").length;
+  const spawns = mapData.objects.filter(object => object.kind === "spawn").length;
+  const objectives = mapData.objects.filter(object => object.kind === "objective").length;
+
+  const text =
+    `${meta.cols} × ${meta.rows} células · ` +
+    `${(meta.cols * meta.cellSize).toLocaleString("pt-BR")} × ` +
+    `${(meta.rows * meta.cellSize).toLocaleString("pt-BR")} m · ` +
+    `${mapData.objects.length} elementos`;
+
+  $("#mapSummary").textContent = text;
+  $("#mapSummarySide").textContent =
+    `${text}\nCenário: ${props} · Spawns: ${spawns} · Objetivos: ${objectives}`;
+}
+
+/* Ficheiros e armazenamento local */
+
+function showToast(message) {
+  $("#toast").textContent = message;
+  $("#statusMessage").textContent = message;
+  $("#toast").classList.add("visible");
+
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => {
+    $("#toast").classList.remove("visible");
+  }, 2200);
+}
+
+function exportJson() {
+  const json = JSON.stringify(mapData, null, 2) + "\n";
+  const blob = new Blob([json], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+
+  const safeName = (mapData.meta.name || "mapa")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-zA-Z0-9_-]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "mapa";
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = safeName + ".json";
+  link.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast("JSON exportado.");
+}
+
+function saveLocal() {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(mapData));
+    showToast("Mapa guardado neste navegador.");
+  } catch (error) {
+    showToast("Não foi possível guardar localmente: " + error.message);
+  }
+}
+
+function loadLocal() {
+  const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+  if (!saved) {
+    showToast("Não existe um mapa guardado neste navegador.");
+    return;
+  }
+
+  try {
+    installMap(JSON.parse(saved));
+    showToast("Mapa local aberto.");
+  } catch (error) {
+    showToast("Erro ao abrir: " + error.message);
+  }
+}
+
+async function importFile(file) {
+  if (!file) return;
+
+  if (file.size > 10 * 1024 * 1024) {
+    showToast("O ficheiro é maior que o limite de 10 MB.");
+    return;
+  }
+
+  try {
+    const text = await file.text();
+    installMap(JSON.parse(text));
+    showToast("Mapa JSON importado.");
+  } catch (error) {
+    showToast("Erro ao importar JSON: " + error.message);
+  }
+}
+
+/* Ações gerais */
+
+function newMap() {
+  if (!confirm("Criar um mapa novo? As alterações não exportadas serão perdidas.")) return;
+  installMap(createDefaultMap());
+  showToast("Novo mapa criado.");
+}
+
+function loadDemo() {
+  if (!confirm("Carregar o mapa de demonstração? As alterações não exportadas serão perdidas.")) return;
+  installMap(createDemoMap());
+  showToast("Mapa de demonstração carregado.");
+}
+
+function rotateSelected(degrees = 15) {
+  const object = getSelectedObject();
+  if (!object) return;
+
+  commitSelectedObject(item => {
+    item.rotation = ((item.rotation + degrees) % 360 + 360) % 360;
+  });
+}
+
+/* Ligações dos controlos */
+
+document.querySelectorAll(".tool-btn").forEach(button => {
+  button.addEventListener("click", () => setTool(button.dataset.tool));
+});
+
+$("#brushSize").addEventListener("input", () => {
+  $("#brushValue").textContent = $("#brushSize").value;
+  scheduleRender();
+});
+
+$("#btnApplySettings").addEventListener("click", applyMapSettings);
+$("#btnNew").addEventListener("click", newMap);
+$("#btnDemo").addEventListener("click", loadDemo);
+$("#btnExport").addEventListener("click", exportJson);
+$("#btnLocalSave").addEventListener("click", saveLocal);
+$("#btnLocalLoad").addEventListener("click", loadLocal);
+$("#btnUndo").addEventListener("click", undo);
+$("#btnRedo").addEventListener("click", redo);
+$("#btnFit").addEventListener("click", fitView);
+$("#btnZoomIn").addEventListener("click", () => zoomFromCenter(1.2));
+$("#btnZoomOut").addEventListener("click", () => zoomFromCenter(1 / 1.2));
+$("#btnDuplicate").addEventListener("click", duplicateSelected);
+$("#btnDelete").addEventListener("click", deleteSelected);
+
+$("#btnImport").addEventListener("click", () => $("#fileInput").click());
+
+$("#fileInput").addEventListener("change", async event => {
+  const file = event.target.files && event.target.files[0];
+  await importFile(file);
+  event.target.value = "";
+});
+
+$("#showGrid").addEventListener("change", render);
+$("#showElevation").addEventListener("change", render);
+
+document.addEventListener("keydown", event => {
+  const target = event.target;
+  const isTyping = target &&
+    (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) || target.isContentEditable);
+  const control = event.ctrlKey || event.metaKey;
+  const key = event.key.toLowerCase();
+
+  if (control && key === "s") {
+    event.preventDefault();
+    saveLocal();
+    return;
+  }
+
+  if (!isTyping && control && key === "z") {
+    event.preventDefault();
+    if (event.shiftKey) redo();
+    else undo();
+    return;
+  }
+
+  if (!isTyping && control && key === "y") {
+    event.preventDefault();
+    redo();
+    return;
+  }
+
+  if (isTyping) return;
+
+  if (event.code === "Space") {
+    spaceDown = true;
+    event.preventDefault();
+  } else if (key === "delete" || key === "backspace") {
+    deleteSelected();
+  } else if (key === "r") {
+    rotateSelected(15);
+  } else if (key === "escape") {
+    selectedId = null;
+    renderInspector();
+    render();
+  }
+});
+
+document.addEventListener("keyup", event => {
+  if (event.code === "Space") {
+    spaceDown = false;
+    if (!drag) {
+      canvas.style.cursor = currentTool === "select" ? "default" : "crosshair";
+    }
+  }
+});
+
+window.addEventListener("resize", scheduleRender);
+
+/* API opcional, útil para testar ou carregar um mapa a partir de outro script. */
+window.TankMapEditor = {
+  getMap: () => cloneData(mapData),
+  exportJSON: () => JSON.stringify(mapData, null, 2),
+  setMap: raw => installMap(raw)
+};
+
+$("#btnPlay").addEventListener("click",()=>{try{localStorage.setItem("wmk.playmap.v1",JSON.stringify(mapData));location.href="index.html?map=studio&mode=training"}catch(e){showToast("Erro ao preparar mapa: "+e.message)}});
+/* Inicialização */
+buildTerrainPalette();
+buildObjectPalette();
+syncMapSettings();
+renderInspector();
+updateUndoButtons();
+
+$("#brushValue").textContent = $("#brushSize").value;
+setTool("paint");
+
+requestAnimationFrame(() => {
+  fitView();
+  render();
+});
+</script>
+</body>
+</html>
