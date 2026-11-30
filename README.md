@@ -104,3 +104,6 @@ Camada visual compartilhada em industrial.css para catálogo, Tank Soul, centro 
 
 ## 4.4.2 — Catálogo baseado na referência original
 Reconstrução do layout da ficha: barra de jogo, CRUD colorido, lista compacta, galeria, história, condição, cartões técnicos e ações inferiores. Dados reais do perfil, sem números decorativos inventados. Geometria e fotos ainda dependem do acervo disponível. Validação visual pendente.
+
+## 6.0 experimental
+HUD Studio integrado à apresentação do jogo, listas e HP das equipes, relatório ampliado e Creator Studio com CRUD e backup. [Manual e status por versão](manuais/creator60.html). Preserva oficina e catálogo. Não conclui integralmente o roadmap 4.5–6.0; validação gráfica pendente.

@@ -1,0 +1,1 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {defaults,valid,load,save} from '../interface-profile.mjs';test('perfil visual',()=>{assert.ok(valid(defaults));assert.equal(valid({...defaults,size:-1}),false);let m=new Map(),s={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};save(s,{...defaults,style:'circle'});assert.equal(load(s).style,'circle')})
