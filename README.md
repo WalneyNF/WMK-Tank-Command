@@ -65,3 +65,7 @@ Pincéis quadrado/circular/losango (raio zero = célula única), quatro mapas de
 
 ### Modo sniper
 Pressione Shift uma vez para entrar e novamente para sair. O scroll ajusta o zoom (2×, 4×, 8×, 16×) enquanto o modo estiver ativo. WASD e mouse permanecem disponíveis. Soltar Shift não encerra o modo.
+
+## 1.0.8 — Interfaces funcionais
+
+Hangar procedural 3D, carrossel de frota, painel de treinamento com métricas reais, ficha de catálogo com filtros e histórico, cotas ocultas por padrão, textura procedural e neblina reduzida. Os conceitos são direção artística; a geometria e os materiais ainda são simplificados. Não há tripulação simulada nem equivalência fotográfica.
