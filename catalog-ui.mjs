@@ -1,7 +1,7 @@
 import {openVideos} from './videos-ui.mjs';
 import {openHeritage} from './heritage-ui.mjs';
 import {roles,load,save,upsert,remove,duplicate,validate,defaults} from './catalog.mjs';
-const $=id=>document.getElementById(id),form=$('editor');let all=load(localStorage),draft=null,active=null,imageIndex=0;function edit(on){form.hidden=!on;$('imageTools').hidden=!on;if(on)form.scrollIntoView({block:'nearest'});}
+const $=id=>document.getElementById(id),form=$('editor');let all=load(localStorage),draft=null,active=null,imageIndex=0;function edit(on){form.hidden=!on;$('imageTools').hidden=!on;$('editToggle').textContent=on?'Fechar edição':'Editar ficha';if(on)form.scrollIntoView({block:'start',behavior:'smooth'});}
 const numeric=[['hp','HP',1,5000,1],['speed','Velocidade (unidades/s)',.1,25,.1],['damage','Dano virtual',1,1000,1],['reload','Recarga (s)',.5,30,.1],['aim','Estabilização',.1,8,.1],['turn','Rotação virtual',.1,3,.1],['cost','Créditos',0,100000000,1]];
 for(const r of roles){for(const s of [$('filter'),form.elements.role]){let o=document.createElement('option');o.value=o.textContent=r;s.append(o)}}
 for(const [k,name,min,max,step] of numeric){let l=document.createElement('label'),i=document.createElement('input');l.textContent=name;i.name=k;i.type='number';i.min=min;i.max=max;i.step=step;i.required=true;l.append(i);$('stats').append(l)}

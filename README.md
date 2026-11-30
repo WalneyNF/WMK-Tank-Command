@@ -98,3 +98,6 @@ Na aba História e vidas, cadastre vídeos do YouTube, canal, idioma, categoria,
 
 ## 4.4 experimental
 [Centro Tank Soul](soul-center.html), Component Studio integrado ao inspector, passaportes, exposição digital, academia, cadastros IA, biblioteca comunitária, Code Studio JSON e melhorias no Workshop. [Manual e limitações](manuais/soul44.html). Não é uma conclusão integral do roadmap. Validação visual pendente.
+
+## 4.4.1 — WMK Industrial UI
+Camada visual compartilhada em industrial.css para catálogo, Tank Soul, centro de comando, objetos, configurações, resultados, museu e Code Studio. Formulários agrupados e identidade grafite/oliva/âmbar. Workshop preservado. Validação visual em navegador pendente.
