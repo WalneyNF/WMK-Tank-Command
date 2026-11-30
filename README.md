@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="WMK Tank Command" width="240"></p>
 
-# WMK Tank Command — 1.0.7 experimental
+# WMK Tank Command — 3.0.0 experimental
 
 Simulador de entretenimento e academia brasileira de jogos de tanques 3D. Código original, identidade própria e referências históricas e de outros jogos, sem copiar recursos proprietários.
 
@@ -73,3 +73,7 @@ Hangar procedural 3D, carrossel de frota, painel de treinamento com métricas re
 ## Centro de comando — laboratório 1.0.9
 
 Abra [command-center.html](command-center.html) pelo menu Comando. Pesquisa, aquisição, estoque, quartel, museu e histórico possuem persistência local experimental e exportação JSON. A frota do laboratório usa o catálogo existente. A economia é separada do motor de batalha nesta etapa; não há bloqueio de treinamento por propriedade. [Estudo das referências](manuais/pesquisa-wot.html).
+
+## Versão 3.0 de testes
+
+Execute INICIAR.bat. Novos módulos: [Configurações](settings.html), [Resultados](results.html), [Academia de estudos](manuais/estudos/index.html) e [Roadmap](roadmap.html). Espaço alterna sniper por padrão; clique esquerdo dispara. A versão é experimental e não reúne todas as funcionalidades planejadas. Economia do Centro de Comando ainda separada. Testes manuais e validação WebGL pendentes.
