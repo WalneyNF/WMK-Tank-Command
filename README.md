@@ -89,3 +89,6 @@ Dossiês históricos, testemunhos, linha do tempo, fontes, acervos externos, gal
 
 ## Projeto técnico Workshop Studio
 [Arquitetura, layout e roadmap 3.1–4.0](manuais/workshop-studio.html). Proposta documentada; implementação pendente.
+
+## Workshop Studio 3.1 experimental
+[Oficina 3D educacional](workshop-studio.html): viewport, seleção, gizmos, isolamento, trabalhadores fictícios, ordens temporizadas e álbum. [Manual](manuais/workshop-studio-uso.html). Modelo genérico ilustrativo, economia e condição separadas do motor. Validação WebGL pendente.
