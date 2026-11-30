@@ -1,6 +1,6 @@
 <p align="center"><img src="assets/logo.webp" alt="WMK Tank Command" width="240"></p>
 
-# WMK Tank Command — 1.0.4 experimental
+# WMK Tank Command — 1.0.5 experimental
 
 Simulador de entretenimento e academia brasileira de jogos de tanques 3D. Código original, identidade própria e referências históricas e de outros jogos, sem copiar recursos proprietários.
 
@@ -46,3 +46,7 @@ Protótipo experimental: modelos adicionais são variantes procedurais do Tiger,
 ## Licença
 
 MIT para código original. Three.js mantém licença própria. Projeto independente, sem vínculo com a Wargaming.
+
+## Central de veículos
+
+Abra [catalog.html](catalog.html) para cadastrar, pesquisar, editar, duplicar e excluir registros locais, adicionar imagens, documentar a história e exportar/importar JSON. O botão Treinar abre o jogo com o veículo selecionado. Dados armazenados em localStorage, sujeitos à cota do navegador; exporte backups. Modelos ainda usam a geometria procedural base. Consulte [manual do catálogo](manuais/catalogo.html).
