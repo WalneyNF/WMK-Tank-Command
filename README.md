@@ -101,3 +101,6 @@ Na aba História e vidas, cadastre vídeos do YouTube, canal, idioma, categoria,
 
 ## 4.4.1 — WMK Industrial UI
 Camada visual compartilhada em industrial.css para catálogo, Tank Soul, centro de comando, objetos, configurações, resultados, museu e Code Studio. Formulários agrupados e identidade grafite/oliva/âmbar. Workshop preservado. Validação visual em navegador pendente.
+
+## 4.4.2 — Catálogo baseado na referência original
+Reconstrução do layout da ficha: barra de jogo, CRUD colorido, lista compacta, galeria, história, condição, cartões técnicos e ações inferiores. Dados reais do perfil, sem números decorativos inventados. Geometria e fotos ainda dependem do acervo disponível. Validação visual pendente.
