@@ -77,3 +77,6 @@ Abra [command-center.html](command-center.html) pelo menu Comando. Pesquisa, aqu
 ## Versão 3.0 de testes
 
 Execute INICIAR.bat. Novos módulos: [Configurações](settings.html), [Resultados](results.html), [Academia de estudos](manuais/estudos/index.html) e [Roadmap](roadmap.html). Espaço alterna sniper por padrão; clique esquerdo dispara. A versão é experimental e não reúne todas as funcionalidades planejadas. Economia do Centro de Comando ainda separada. Testes manuais e validação WebGL pendentes.
+
+## 3.0.1 experimental
+Botão direito alterna seleção de alvo virtual; indicador dourado persistente até desmarcar ou destruir. Garagem com navegação lateral fixa, ferramentas recolhidas e carrossel inferior. Catálogo com abas e edição separada. Validação visual pendente.
