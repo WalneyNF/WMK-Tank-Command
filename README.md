@@ -1,24 +1,48 @@
-# WMK Tank Command
+<p align="center"><img src="assets/logo.webp" alt="WMK Tank Command" width="240"></p>
 
-Projeto brasileiro aberto de desenvolvimento de jogos 3D de tanques. Identidade própria, referências em vários jogos e acervos históricos.
+# WMK Tank Command — 1.0.4 experimental
+
+Simulador de entretenimento e academia brasileira de jogos de tanques 3D. Código original, identidade própria e referências históricas e de outros jogos, sem copiar recursos proprietários.
 
 **Autor:** Walney Moreira Klein — walneyk@hotmail.com
 
-## Academia
+## Executar
 
-- [Manuais HTML](manuais/index.html)
-- [Oficina virtual](manuais/oficina.html)
-- [Biblioteca de pesquisa](manuais/pesquisa.html)
+Clone o repositório, abra a pasta no VS Code com Live Server ou execute:
+
+```bash
+python -m http.server 8000
+```
+
+Acesse http://localhost:8000. É necessária conexão para Three.js via CDN e suporte WebGL. Comece com gráficos baixos.
+
+## Controles e recursos
+
+WASD movimenta; mouse controla mira; clique ou Espaço dispara; Shift sniper; scroll zoom; R mira automática; C câmera; G garagem; K libera o mouse; P pausa; F1 ajuda.
+
+- Treinamento com cinco alvos imóveis que não disparam.
+- Batalha 7 × 7, dominação, sobrevivência e campanha experimental.
+- Identificação de veículos, barras de HP, colisões aproximadas, recarga e efeitos sonoros sintetizados.
+- Garagem, catálogo de cinco configurações de veículos, progressão local e edição JSON.
+- Oficina: diagnóstico virtual, integridade dos módulos, créditos, inspeção de componentes e modo de laboratório.
+- Telemetria exportável e laboratório independente de mira.
+
+## Testes
+
+`node --test tests/*.test.mjs`
+
+## Documentação
+
+- [Academia](manuais/index.html)
+- [Manual](manuais/manual.html)
+- [Oficina](manuais/oficina.html)
+- [Referências](manuais/pesquisa.html)
 - [Roadmap](roadmap.html)
 
-## Estado da publicação
+## Limitações
 
-Este commit inicia a publicação dos módulos de configuração, colisão e oficina, testes e documentação. O protótipo jogável completo ainda precisa ser transferido.
-
-## Teste
-
-Execute `node --test tests/workshop.test.mjs`.
+Protótipo experimental: modelos adicionais são variantes procedurais do Tiger, sem fidelidade histórica integral. A oficina usa serviços abstratos de gameplay, não procedimentos mecânicos militares. Ainda faltam testes visuais, modelos independentes, inventário de peças, AAP e caça-tanques, multiplayer e árvore tecnológica ramificada.
 
 ## Licença
 
-MIT para código original. O projeto não é afiliado à Wargaming nem usa seus modelos proprietários. O simulador é voltado a entretenimento e educação em desenvolvimento de jogos.
+MIT para código original. Three.js mantém licença própria. Projeto independente, sem vínculo com a Wargaming.
