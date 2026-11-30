@@ -83,3 +83,6 @@ Botão direito alterna seleção de alvo virtual; indicador dourado persistente 
 
 ## 3.0.2 experimental
 Munições virtuais com estoque por partida e seleção 1–3, nome e histórico por veículo, oficina com histórico de serviços e melhorias procedurais no hangar. Consulte manuais/estudos/vida-do-veiculo.html. Não representa balística real. Validação gráfica pendente.
+
+## 3.0.3 — Tank Heritage
+Dossiês históricos, testemunhos, linha do tempo, fontes, acervos externos, galeria com atribuição e diário fictício no catálogo. Consulte manuais/heritage.html. Fotos de acervos são vinculadas, não copiadas. Validação visual pendente.
