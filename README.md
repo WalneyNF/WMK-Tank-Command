@@ -54,3 +54,7 @@ Abra [catalog.html](catalog.html) para cadastrar, pesquisar, editar, duplicar e 
 ## Map Studio
 
 Abra [map-studio.html](map-studio.html). Editor adaptado do código Frontline Map Studio fornecido pelo autor via GPT Luna. Pinte terrenos, eleve células, coloque objetos e use Testar mapa 3D. O adaptador normaliza a extensão horizontal para até 360 unidades, converte níveis em 2 unidades verticais, desenha materiais por cor e cria representações 3D simplificadas. O treinamento usa spawns azuis/vermelhos e bloqueia água. Consulte [manual](manuais/map-studio.html). Objetivos são marcadores visuais; não há ponte automática nem regras de captura personalizadas ainda.
+
+## Iniciar no Windows com um clique
+
+Extraia todo o ZIP e execute **INICIAR.bat**. O script procura Python 3, inicia um servidor restrito a localhost, escolhe uma porta livre entre 8000 e 8099 e abre o jogo no navegador padrão. Não requer Live Server. Mantenha a janela aberta enquanto joga; Ctrl+C encerra o servidor. É necessária internet para o Three.js via CDN.
